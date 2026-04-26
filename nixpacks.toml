@@ -1,4 +1,4 @@
-providers = ["python"]
+providers = "python"
 
 [start]
 cmd = "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
