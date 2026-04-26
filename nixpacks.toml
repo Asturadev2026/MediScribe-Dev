@@ -1,18 +1,4 @@
-providers = ["python", "node"]
-
-[variables]
-NPM_CONFIG_LEGACY_PEER_DEPS = "true"
-
-[phases.install]
-cmds = [
-  "npm install --legacy-peer-deps",
-  "pip install -r backend/requirements.txt"
-]
-
-[phases.build]
-cmds = [
-  "npm run build"
-]
+providers = ["python"]
 
 [start]
 cmd = "cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT"
