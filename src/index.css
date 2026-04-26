@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-primary: #003d9b;
+  --color-primary-container: #0052cc;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #c4d2ff;
+  
+  --color-surface: #f8f9fa;
+  --color-surface-bright: #f8f9fa;
+  --color-surface-container: #edeeef;
+  --color-surface-container-low: #f3f4f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e7e8e9;
+  --color-surface-container-highest: #e1e3e4;
+  
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #434654;
+  
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  
+  --color-tertiary: #7b2600;
+  --color-tertiary-fixed: #ffdbcf;
+  
+  --color-outline: #737685;
+  --color-outline-variant: #c3c6d6;
+}
+
+@layer components {
+  /* Semantic Clinical Highlighting */
+  .highlight-symptom { @apply bg-[#FFF3E0] text-[#E65100]; }
+  .highlight-vital { @apply bg-[#E3F2FD] text-[#1565C0]; }
+  .highlight-medication { @apply bg-[#E8F5E9] text-[#2E7D32]; }
+  .highlight-anatomy { @apply bg-[#F3E5F5] text-[#7B1FA2]; }
+  .highlight-procedure { @apply bg-[#E0F2F1] text-[#00796B]; }
+  .highlight-temporal { @apply bg-[#F5F5F5] text-[#616161]; }
+
+  .primary-gradient-cta {
+    background: linear-gradient(135deg, #003d9b 0%, #0052cc 100%);
+  }
+
+  .ambient-shadow {
+    box-shadow: 0px 12px 32px rgba(0, 24, 72, 0.06);
+  }
+
+  .ghost-border {
+    border: 1px solid rgba(195, 198, 214, 0.15);
+  }
+}
+
+body {
+  @apply font-sans bg-surface text-on-surface antialiased;
+}

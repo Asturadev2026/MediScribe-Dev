@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+websockets
+torch
+numpy
+kafka-python
+silero-vad
+torchaudio
+transformers
+scipy
+scikit-learn
+openai-whisper
+setuptools-rust
+faster-whisper

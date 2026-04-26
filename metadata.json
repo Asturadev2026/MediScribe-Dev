@@ -1,0 +1,8 @@
+{
+  "name": "Mediscribe",
+  "description": "A production-grade ambient clinical intelligence platform with real-time audio transcription, AI-powered entity detection, and HIPAA-compliant SOAP note workflow.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
