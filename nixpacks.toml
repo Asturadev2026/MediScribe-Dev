@@ -1,17 +1,17 @@
+providers = ["python", "node"]
+
 [variables]
 NPM_CONFIG_LEGACY_PEER_DEPS = "true"
 
-providers = ["python", "node"]
-
 [phases.install]
 cmds = [
-    "npm install --legacy-peer-deps",
-    "pip install -r backend/requirements.txt"
+  "npm install --legacy-peer-deps",
+  "pip install -r backend/requirements.txt"
 ]
 
 [phases.build]
 cmds = [
-    "npm run build"
+  "npm run build"
 ]
 
 [start]
