@@ -14,7 +14,7 @@ RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
     PATH=/home/user/.local/bin:$PATH \
-    PYTHONPATH=$HOME/app/backend
+    PYTHONPATH=/home/user/app/backend
 
 WORKDIR $HOME/app
 
