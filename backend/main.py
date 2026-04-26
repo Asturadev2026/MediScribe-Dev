@@ -383,28 +383,7 @@ async def get_consultation_note(consultation_id: str):
         "plan": plan
     }
 
-# ==========================================
-# MONOLITH CONFIGURATION (SERVE REACT FRONTEND)
-# ==========================================
-import os
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
 
-dist_dir = os.path.join(os.path.dirname(__file__), "..", "dist")
-
-if os.path.isdir(dist_dir):
-    # Serve static assets (JS, CSS, Images)
-    assets_dir = os.path.join(dist_dir, "assets")
-    if os.path.isdir(assets_dir):
-        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
-        
-    # Catch-all route to serve index.html for React Router
-    @app.get("/{full_path:path}")
-    async def serve_frontend(full_path: str):
-        path = os.path.join(dist_dir, full_path)
-        if os.path.isfile(path):
-            return FileResponse(path)
-        return FileResponse(os.path.join(dist_dir, "index.html"))
 
 
 

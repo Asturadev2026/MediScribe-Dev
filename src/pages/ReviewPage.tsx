@@ -46,7 +46,7 @@ export function ReviewPage() {
   const currentAllergies = editedAllergies || patient?.allergies || [];
 
   useEffect(() => {
-    const host = import.meta.env.DEV ? 'http://localhost:8000' : '';
+    const host = import.meta.env.VITE_API_URL || 'http://localhost:8000';
     fetch(`${host}/v1/consultations/${id}/note`)
       .then(res => res.json())
       .then(data => {

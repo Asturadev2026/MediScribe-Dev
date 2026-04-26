@@ -54,9 +54,9 @@ export const useAudioStore = create<AudioState>((set, get) => ({
       let socket: WebSocket | null = null;
       
       const connect = () => {
-        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        const host = import.meta.env.DEV ? 'localhost:8000' : window.location.host;
-        socket = new WebSocket(`${protocol}//${host}/v1/consultations/${consultationId}/audio`);
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+        const wsUrl = apiUrl.replace(/^http/, 'ws');
+        socket = new WebSocket(`${wsUrl}/v1/consultations/${consultationId}/audio`);
         
         socket.onopen = () => {
           console.log('WebSocket connection established');
