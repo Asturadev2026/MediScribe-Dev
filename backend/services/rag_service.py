@@ -1,66 +1,84 @@
+import os
 import logging
+from typing import List, Dict, Any
+from .medicine_db_service import MedicineDBService
 
 logger = logging.getLogger(__name__)
 
 class RAGService:
-    def __init__(self):
-        # Mock knowledge base based on ICMR/AIIMS guidelines
-        self.guidelines = {
-            "lower back": {
-                "diagnosis": "Non-specific Low Back Pain",
-                "code": "M54.5",
-                "confidence": 0.92,
-                "description": "Matches temporal profile and exacerbating factors (standing). ICMR recommends conservative management initially.",
-                "plan": [
-                    {"type": "Medication", "name": "Naproxen 500mg", "dosage": "PO BID PRN"},
-                    {"type": "Investigation", "name": "X-Ray Lumbar Spine", "priority": "Routine"}
-                ]
-            },
-            "headache": {
-                "diagnosis": "Tension-type Headache",
-                "code": "G44.2",
-                "confidence": 0.85,
-                "description": "Bilateral, non-throbbing. Guidelines recommend NSAIDs and lifestyle modification.",
-                "plan": [
-                    {"type": "Medication", "name": "Paracetamol 650mg", "dosage": "PO TID PRN"},
-                    {"type": "Advice", "name": "Hydration and sleep hygiene"}
-                ]
-            },
-            "fever": {
-                "diagnosis": "Viral Fever (Non-specific)",
-                "code": "A92",
-                "confidence": 0.78,
-                "description": "Common presentation. Monitor for warning signs (Rash, Bleeding).",
-                "plan": [
-                    {"type": "Medication", "name": "Dolo 650", "dosage": "PO QID"},
-                    {"type": "Investigation", "name": "CBC / Platelet count", "priority": "Urgent if > 3 days"}
-                ]
-            }
-        }
+    def __init__(self, db_service: MedicineDBService):
+        self.db = db_service
 
-    def get_suggestions(self, entities: list):
+    def get_suggestions(self, entities: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """
+        Generate clinical suggestions based on extracted entities using the Internal Medicine DB.
+        """
         suggestions = {
             "diagnoses": [],
             "plan": []
         }
         
-        # Simple matching based on extracted symptoms or anatomy
-        found_keywords = set()
-        for entity in entities:
-            val = entity["value"].lower()
-            for key in self.guidelines.keys():
-                if key in val:
-                    found_keywords.add(key)
+        # Extract symptom values from entities
+        symptoms = [e["value"] for e in entities if e["type"] in ["Symptoms", "Anatomy"]]
         
-        for key in found_keywords:
-            guide = self.guidelines[key]
+        if not symptoms:
+            return suggestions
+
+        # Get recommendations from the database
+        db_results = self.db.get_recommendations_by_symptoms(symptoms)
+        
+        if not db_results:
+            return suggestions
+
+        # Limit 'Plan' generation to the top 2 diseases to avoid clutter.
+        # But show all top 5 in 'Diagnoses'.
+        seen_plan_items = set()
+        
+        for i, res in enumerate(db_results[:5]):
+            # Add to diagnoses list (top 5)
             suggestions["diagnoses"].append({
-                "id": f"diag_{key}",
-                "code": guide["code"],
-                "label": guide["diagnosis"],
-                "confidence": guide["confidence"],
-                "description": guide["description"]
+                "id": res["id"],
+                "code": res["code"],
+                "label": res["label"],
+                "confidence": res["confidence"],
+                "description": f"Common symptoms: {res['symptoms']}"
             })
-            suggestions["plan"].extend(guide["plan"])
+            
+            # Only add to plan for the TOP 1 disease ONLY to keep it extremely concise
+            if i < 1:
+                # Parse medicines
+                medicines = res["medicines"].split(',')
+                for med in medicines:
+                    name = med.strip()
+                    if name and name.lower() not in seen_plan_items:
+                        suggestions["plan"].append({
+                            "type": "Medication",
+                            "name": name,
+                            "dosage": "As per protocol"
+                        })
+                        seen_plan_items.add(name.lower())
+                
+                # Parse tests
+                tests = res["tests"].split(',')
+                for test in tests:
+                    name = test.strip()
+                    if name and name.lower() not in seen_plan_items:
+                        suggestions["plan"].append({
+                            "type": "Investigation",
+                            "name": name,
+                            "priority": "Routine"
+                        })
+                        seen_plan_items.add(name.lower())
+
+                # Add precautions as advice
+                precautions = str(res.get("precautions", "")).split(',')
+                for prec in precautions:
+                    name = prec.strip()
+                    if name and name.lower() not in seen_plan_items:
+                        suggestions["plan"].append({
+                            "type": "Advice",
+                            "name": name
+                        })
+                        seen_plan_items.add(name.lower())
             
         return suggestions

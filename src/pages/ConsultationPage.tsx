@@ -75,126 +75,136 @@ export function ConsultationPage() {
     }
   };
 
-  const handleGenerateDraft = () => {
+
+
+
+  const [draft, setDraft] = useState<{
+    subjective: string;
+    objective: string;
+    assessment: string;
+    plan: string;
+    medications: any[];
+  } | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const handleGenerateDraft = async () => {
+    setIsGenerating(true);
+    try {
+      const host = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const response = await fetch(`${host}/v1/consultations/${id}/note`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          current_vitals: vitals,
+          allergies: allergies
+        })
+      });
+      const data = await response.json();
+      
+      const suggestedMeds = suggestions.plan
+        .filter(item => item.type === 'Medication')
+        .map((item, idx) => ({
+          id: Date.now() + idx,
+          name: item.name,
+          strength: (item.dosage || '').split(' ')[0] || '500mg',
+          freq: (item.dosage || '').split(' ').slice(1).join(' ') || 'PO OD',
+        }));
+
+      setDraft({
+        ...data,
+        medications: suggestedMeds
+      });
+
+      if (data.reconciled_vitals) {
+        setVitals(prev => ({
+          ...prev,
+          ...data.reconciled_vitals
+        }));
+      }
+    } catch (err) {
+      console.error("Draft generation failed:", err);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleFinalReview = () => {
     stopRecording();
-    navigate(`/review/${id}`, { state: { vitals, allergies } });
+    navigate(`/review/${id}`, { state: { vitals, allergies, draft } });
   };
 
   return (
-    <div className="flex gap-8 p-8 h-full bg-surface overflow-hidden">
-      {/* Left Column: Patient History */}
-      <section className="w-1/4 flex flex-col gap-6 overflow-y-auto pr-2">
-        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container-low transition-colors hover:bg-surface-bright">
-          <h2 className="text-2xl font-bold tracking-tight text-on-surface mb-1">{patient?.name}</h2>
-          <p className="text-sm text-on-surface-variant mb-6">DOB: {patient?.dob} ({patient?.age}Y) • {patient?.sex === 'M' ? 'Female' : 'Male'}</p>
+    <div className="flex gap-6 p-6 h-full bg-surface overflow-hidden">
+      {/* Left Column: Patient History (20%) */}
+      <section className="w-[20%] flex flex-col gap-6 overflow-y-auto pr-2">
+        <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-surface-container-low">
+          <h2 className="text-xl font-bold tracking-tight text-on-surface mb-1">{patient?.name}</h2>
+          <p className="text-xs text-on-surface-variant mb-6">{patient?.age}Y • {patient?.sex === 'M' ? 'Male' : 'Female'}</p>
           
           <div className="space-y-6">
             <div>
-              <h3 className="text-sm font-medium text-primary mb-3">Vitals (Last Visit)</h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-on-surface-variant mb-1">BP</p>
-                  <input 
-                    type="text" 
-                    value={vitals.bp} 
-                    onChange={e => setVitals({...vitals, bp: e.target.value})}
-                    className="font-bold text-lg text-on-surface bg-transparent border-b border-transparent hover:border-surface-container-high focus:border-primary focus:outline-none w-full p-0 transition-colors"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs text-on-surface-variant mb-1">HR</p>
-                  <input 
-                    type="text" 
-                    value={vitals.pulse} 
-                    onChange={e => setVitals({...vitals, pulse: e.target.value})}
-                    className="font-bold text-lg text-on-surface bg-transparent border-b border-transparent hover:border-surface-container-high focus:border-primary focus:outline-none w-full p-0 transition-colors"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs text-on-surface-variant mb-1">Temp (°F)</p>
-                  <input 
-                    type="text" 
-                    value={vitals.temp} 
-                    onChange={e => setVitals({...vitals, temp: e.target.value})}
-                    className="font-bold text-lg text-on-surface bg-transparent border-b border-transparent hover:border-surface-container-high focus:border-primary focus:outline-none w-full p-0 transition-colors"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs text-on-surface-variant mb-1">O2 (%)</p>
-                  <input 
-                    type="text" 
-                    value={vitals.spo2} 
-                    onChange={e => setVitals({...vitals, spo2: e.target.value})}
-                    className="font-bold text-lg text-on-surface bg-transparent border-b border-transparent hover:border-surface-container-high focus:border-primary focus:outline-none w-full p-0 transition-colors"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-3">Active Medications</h3>
-              <ul className="space-y-3">
-                {patient?.medications.map((med, idx) => (
-                  <li key={idx} className="flex flex-col">
-                    <span className="font-bold text-sm text-on-surface">{med.name}</span>
-                    <span className="text-xs text-on-surface-variant">{med.strength} • {med.frequency}</span>
-                  </li>
-                ))}
-                {(!patient?.medications || patient.medications.length === 0) && (
-                  <p className="text-xs text-on-surface-variant">No active medications recorded.</p>
-                )}
-              </ul>
-            </div>
-
-            <div className="bg-error/10 p-4 rounded-lg border border-error/20">
-              <h3 className="text-sm font-medium text-error mb-3 flex items-center gap-2">
-                <AlertCircle size={14} /> Allergies
-              </h3>
-              
-              <div className="space-y-2 mb-4">
-                {allergies.map(a => (
-                  <div key={a} className="flex items-center justify-between bg-error/5 px-3 py-2 rounded-md border border-error/10">
-                    <p className="font-bold text-sm text-on-surface">{a}</p>
-                    <button 
-                      onClick={() => setAllergies(allergies.filter(item => item !== a))} 
-                      className="text-error/70 hover:text-error transition-colors"
-                      title="Remove Allergy"
-                    >
-                      <Trash2 size={16} />
-                    </button>
+              <h3 className="text-[10px] font-bold text-primary uppercase tracking-widest mb-3">Vitals</h3>
+              <div className="grid grid-cols-2 gap-3">
+                {['bp', 'pulse', 'temp', 'spo2'].map(v => (
+                  <div key={v}>
+                    <p className="text-[10px] text-on-surface-variant uppercase mb-1">{v}</p>
+                    <input 
+                      type="text" 
+                      value={(vitals as any)[v]} 
+                      onChange={e => setVitals({...vitals, [v]: e.target.value})}
+                      className="font-bold text-base text-on-surface bg-transparent border-b border-surface-container focus:border-primary focus:outline-none w-full p-0"
+                    />
                   </div>
                 ))}
-                {allergies.length === 0 && (
-                  <p className="text-xs text-on-surface-variant italic">No known allergies.</p>
-                )}
               </div>
+            </div>
 
+            <div className="bg-error/5 p-4 rounded-lg border border-error/10">
+              <h3 className="text-[10px] font-bold text-error uppercase tracking-widest mb-3 flex items-center gap-2">
+                <AlertCircle size={12} /> Allergies
+              </h3>
+              <div className="flex flex-wrap gap-2 mb-3">
+                {allergies.map(a => (
+                  <span key={a} className="bg-error/10 text-error text-[10px] font-bold px-2 py-1 rounded flex items-center gap-1">
+                    {a}
+                    <button 
+                      onClick={() => setAllergies(allergies.filter(item => item !== a))}
+                      className="hover:text-error/70 focus:outline-none"
+                    >
+                      <Trash2 size={10} />
+                    </button>
+                  </span>
+                ))}
+                {allergies.length === 0 && <p className="text-[10px] italic opacity-50">None</p>}
+              </div>
               <div className="flex gap-2">
                 <input 
                   type="text" 
                   value={newAllergy}
-                  onChange={e => setNewAllergy(e.target.value)}
-                  onKeyDown={e => {
-                    if (e.key === 'Enter' && newAllergy.trim()) {
+                  onChange={(e) => setNewAllergy(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && newAllergy.trim() !== '') {
                       if (!allergies.includes(newAllergy.trim())) {
                         setAllergies([...allergies, newAllergy.trim()]);
                       }
                       setNewAllergy('');
                     }
                   }}
-                  placeholder="Add allergy..." 
-                  className="flex-grow text-sm rounded bg-surface border-0 px-3 py-2 focus:ring-1 focus:ring-error shadow-sm"
+                  placeholder="Type allergy & press Enter..."
+                  className="text-xs bg-surface border border-error/20 rounded px-2 py-1 flex-grow focus:outline-none focus:border-error"
                 />
                 <button 
                   onClick={() => {
-                    if (newAllergy.trim() && !allergies.includes(newAllergy.trim())) {
+                    if (newAllergy.trim() !== '' && !allergies.includes(newAllergy.trim())) {
                       setAllergies([...allergies, newAllergy.trim()]);
                       setNewAllergy('');
                     }
                   }}
-                  className="bg-error text-white px-3 py-2 rounded hover:bg-error/90 transition-colors flex items-center justify-center"
+                  className="bg-error/10 text-error text-[10px] font-bold px-2 py-1 rounded hover:bg-error/20 transition-colors"
                 >
-                  <Plus size={16} />
+                  <Plus size={12} />
                 </button>
               </div>
             </div>
@@ -202,167 +212,201 @@ export function ConsultationPage() {
         </div>
       </section>
 
-      {/* Center Column: Ambient Transcript */}
-      <section className="w-2/4 flex flex-col gap-6 overflow-hidden h-full">
+      {/* Center Column: Live Transcript (45%) */}
+      <section className="w-[45%] flex flex-col gap-6 overflow-hidden h-full">
         <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container-low flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button 
               onClick={handleToggleRecording}
               className={cn(
-                "rounded-full w-12 h-12 flex items-center justify-center shadow-md transition-all hover:scale-105",
+                "rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all hover:scale-105",
                 isRecording ? "bg-error text-on-error shadow-error/20" : "bg-primary text-on-primary shadow-primary/20"
               )}
             >
-              {isRecording ? <StopCircle size={24} fill="currentColor" /> : <Circle size={24} fill="currentColor" />}
+              {isRecording ? <StopCircle size={20} fill="currentColor" /> : <Circle size={20} fill="currentColor" />}
             </button>
-            <button className="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container">
-              <Pause size={24} />
-            </button>
-            <div className="flex items-center gap-2 ml-4">
-              <div className={cn("w-3 h-3 rounded-full bg-error", isRecording && "animate-pulse")} />
-              <span className="text-sm text-on-surface-variant font-medium">
-                {isRecording ? "Recording Active" : "Mic Standby"}
+            <div className="flex items-center gap-2 ml-2">
+              <div className={cn("w-2 h-2 rounded-full bg-error", isRecording && "animate-pulse")} />
+              <span className="text-xs text-on-surface-variant font-bold uppercase tracking-tight">
+                {isRecording ? "Live" : "Standby"}
               </span>
             </div>
-            {/* Real Live Volume Meter */}
-            {isRecording && (
-              <div className="flex gap-0.5 items-end h-4 ml-4">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <div 
-                    key={i} 
-                    className="w-1 bg-primary transition-all duration-100 ease-out rounded-t-sm" 
-                    style={{ 
-                      height: `${Math.max(10, Math.min(100, volume * (i === 3 ? 1 : i === 2 || i === 4 ? 0.7 : 0.4)))}%`
-                    }} 
-                  />
-                ))}
-              </div>
-            )}
           </div>
-          <div className="font-mono text-sm text-on-surface-variant">{formatTime(timer)}</div>
-        </div>
-
-        <div className="bg-[#FFF8E1] border-l-4 border-[#FFC107] p-3 rounded-r-lg flex items-start gap-3">
-          <HelpCircle className="text-[#FFC107]" size={20} />
-          <div>
-            <p className="text-sm font-medium text-on-surface">Regional Dialect Detected</p>
-            <p className="text-xs text-on-surface-variant">Confidence slightly lower for temporal descriptions. Verify duration.</p>
-          </div>
+          <div className="font-mono text-sm font-bold text-primary">{formatTime(timer)}</div>
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container-low flex-grow flex flex-col overflow-hidden relative">
-          <h3 className="text-sm font-medium text-primary mb-4 sticky top-0 bg-surface-container-lowest pb-2 z-10 border-b border-surface-container-low">Live Transcript</h3>
-          <div className="space-y-6 flex-grow overflow-y-auto h-0 pr-2 pb-20">
-            {transcripts.length === 0 && !isRecording && (
-              <div className="flex flex-col items-center justify-center h-full text-on-surface-variant opacity-50">
-                <Radio className="mb-2 animate-pulse" size={48} />
-                <p className="text-sm font-medium">Start recording to see live transcription</p>
-              </div>
-            )}
+          <div className="flex items-center justify-between mb-4 sticky top-0 bg-surface-container-lowest pb-2 z-10 border-b border-surface-container-low">
+            <h3 className="text-[10px] font-bold text-primary uppercase tracking-widest">Live Transcript</h3>
+          </div>
+          
+          <div className="space-y-6 flex-grow overflow-y-auto h-0 pr-2">
             {transcripts.map((segment) => (
-              <div key={segment.id} className="flex gap-4 group animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <div key={segment.id} className="flex gap-3 group">
                 <div className={cn(
-                  "w-8 flex-shrink-0 pt-1",
+                  "w-6 flex-shrink-0 pt-1",
                   segment.speaker === 'Doctor' ? "text-primary" : "text-on-surface-variant"
                 )}>
-                  {segment.speaker === 'Doctor' ? <Stethoscope size={20} /> : <User size={20} />}
+                  {segment.speaker === 'Doctor' ? <Stethoscope size={16} /> : <User size={16} />}
                 </div>
-                <div className="flex-grow">
-                  <p className="text-base text-on-surface leading-relaxed">
-                    {segment.entities && segment.entities.length > 0 ? (
-                      (() => {
-                        // Create a regex to match any entity value
-                        const sortedEntities = [...segment.entities].sort((a, b) => b.value.length - a.value.length);
-                        const pattern = sortedEntities.map(e => e.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-                        if (!pattern) return segment.text;
-                        
-                        const regex = new RegExp(`(${pattern})`, 'gi');
-                        const parts = segment.text.split(regex);
-                        
-                        return parts.map((part, i) => {
-                          const entity = segment.entities?.find(e => e.value.toLowerCase() === part.toLowerCase());
-                          if (entity) {
-                            const colorClass = 
-                              entity.color === 'Orange' ? 'highlight-symptom' :
-                              entity.color === 'Blue' ? 'highlight-vital' :
-                              entity.color === 'Green' ? 'highlight-medication' :
-                              entity.color === 'Purple' ? 'highlight-anatomy' :
-                              entity.color === 'Teal' ? 'highlight-procedure' :
-                              'highlight-temporal';
-                            return <span key={i} className={cn(colorClass, "rounded-sm px-1 font-medium")}>{part}</span>;
-                          }
-                          return <span key={part + i}>{part}</span>;
-                        });
-                      })()
-                    ) : segment.text}
-                  </p>
-                </div>
+                <p className="text-sm text-on-surface leading-relaxed">
+                  {segment.entities && segment.entities.length > 0 ? (
+                    (() => {
+                      const sortedEntities = [...segment.entities].sort((a, b) => b.value.length - a.value.length);
+                      const pattern = sortedEntities.map(e => e.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+                      if (!pattern) return segment.text;
+                      const regex = new RegExp(`(${pattern})`, 'gi');
+                      return segment.text.split(regex).map((part, i) => {
+                        const entity = segment.entities?.find(e => e.value.toLowerCase() === part.toLowerCase());
+                        if (entity) {
+                          const colorClass = entity.color === 'Orange' ? 'highlight-symptom' : 'highlight-vital';
+                          return <span key={i} className={cn(colorClass, "rounded-sm px-1 font-bold")}>{part}</span>;
+                        }
+                        return <span key={i}>{part}</span>;
+                      });
+                    })()
+                  ) : segment.text}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Right Column: AI Draft & Actions */}
-      <section className="w-1/4 flex flex-col gap-6 overflow-y-auto">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-lg font-bold text-on-surface">AI Synthesis</h2>
-          <Sparkles className="text-primary fill-primary" size={20} />
-        </div>
+      {/* Right Column: Clinical Note Draft (35%) */}
+      <section className="w-[35%] flex flex-col gap-6 overflow-hidden h-full">
+        <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container-low flex-grow flex flex-col overflow-hidden">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-[10px] font-bold text-primary uppercase tracking-widest">Clinical Note Draft</h3>
+            <span className="text-[10px] bg-primary/10 text-primary px-2 py-1 rounded font-bold uppercase">Draft</span>
+          </div>
 
-        <div className="space-y-4">
-          <h3 className="text-xs uppercase tracking-wider text-on-surface-variant font-bold">Suggested Diagnoses</h3>
-          {suggestions.diagnoses.length > 0 ? suggestions.diagnoses.map((diag) => (
-            <div key={diag.id} className="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container-low relative overflow-hidden group">
-              <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-              <div className="flex justify-between items-start mb-2">
-                <div>
-                  <span className="bg-surface-container text-on-surface-variant text-[10px] px-2 py-1 rounded-sm font-bold">{diag.code}</span>
-                  <h4 className="font-bold text-sm text-on-surface mt-1">{diag.label}</h4>
-                </div>
-                <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">{Math.round(diag.confidence * 100)}%</span>
-              </div>
-              <p className="text-xs text-on-surface-variant mb-3">{diag.description}</p>
-              <div className="flex items-center gap-4">
-                <button className="bg-surface-container hover:bg-surface-container-highest text-on-surface text-xs font-medium px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
-                  <Plus size={14} /> Add to Note
+          <div className="flex-grow overflow-y-auto space-y-6 pr-2">
+            {!draft && !isGenerating ? (
+              <div className="flex flex-col items-center justify-center h-full text-center p-8 border-2 border-dashed border-surface-container rounded-2xl">
+                <FileText className="text-surface-container-highest mb-4" size={48} />
+                <p className="text-sm text-on-surface-variant mb-6">Conduct the consultation. Your clinical note will be generated here.</p>
+                <button 
+                  onClick={handleGenerateDraft}
+                  disabled={transcripts.length === 0}
+                  className="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 disabled:opacity-50 transition-all"
+                >
+                  Generate Draft
                 </button>
               </div>
-            </div>
-          )) : (
-            <p className="text-xs text-on-surface-variant italic">Waiting for clinical context...</p>
-          )}
-        </div>
+            ) : isGenerating ? (
+              <div className="flex flex-col items-center justify-center h-full">
+                <Sparkles className="text-primary animate-pulse mb-4" size={32} />
+                <p className="text-xs font-bold text-primary uppercase tracking-widest">AI is synthesizing note...</p>
+              </div>
+            ) : (
+              <div className="space-y-6 animate-in fade-in duration-500 flex-grow flex flex-col">
+                <div className="flex flex-col">
+                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Subjective</h4>
+                  <textarea 
+                    value={draft.subjective}
+                    onChange={(e) => setDraft({...draft, subjective: e.target.value})}
+                    className="text-sm text-on-surface bg-surface p-3 rounded-lg border border-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none w-full min-h-[60px] resize-y shadow-sm"
+                  />
+                </div>
 
-        <div className="space-y-4 mt-4">
-          <h3 className="text-xs uppercase tracking-wider text-on-surface-variant font-bold">Plan / Orders</h3>
-          {suggestions.plan.length > 0 ? suggestions.plan.map((item, i) => (
-            <div key={i} className="bg-surface-container-lowest rounded-xl p-4 border border-surface-container-low hover:bg-surface-bright transition-colors">
-              <div className="flex items-start gap-3">
-                {item.type === 'Medication' ? <Pill className="text-secondary mt-0.5" size={20} /> : <Radio className="text-secondary mt-0.5" size={20} />}
-                <div>
-                  <h4 className="font-bold text-sm text-on-surface">{item.name}</h4>
-                  <p className="text-xs text-on-surface-variant">{item.dosage || item.priority}</p>
-                  <button className="mt-2 text-primary text-xs font-medium flex items-center gap-1 hover:underline">
-                    <PlusCircle size={14} /> Add to Rx
+                <div className="flex flex-col">
+                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Objective</h4>
+                  <textarea 
+                    value={draft.objective}
+                    onChange={(e) => setDraft({...draft, objective: e.target.value})}
+                    className="text-sm text-on-surface bg-surface p-3 rounded-lg border border-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none w-full min-h-[60px] resize-y shadow-sm"
+                  />
+                </div>
+
+                <div className="flex flex-col">
+                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Diagnosis (Assessment)</h4>
+                  <textarea 
+                    value={draft.assessment}
+                    onChange={(e) => setDraft({...draft, assessment: e.target.value})}
+                    className="text-sm font-bold text-on-surface bg-surface p-3 rounded-lg border border-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none w-full min-h-[60px] resize-y shadow-sm"
+                  />
+                </div>
+
+                <div className="flex flex-col">
+                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Treatment Plan</h4>
+                  <div className="space-y-2 mb-4">
+                    {draft.medications.map((m: any) => (
+                      <div key={m.id} className="bg-surface p-3 rounded-lg border border-surface-container-low flex items-center justify-between shadow-sm">
+                        <div className="flex gap-2 items-center flex-grow">
+                          <input 
+                            className="font-bold text-sm text-on-surface bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/3"
+                            value={m.name}
+                            onChange={(e) => {
+                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, name: e.target.value} : med);
+                              setDraft({...draft, medications: newMeds});
+                            }}
+                            placeholder="Drug name"
+                          />
+                          <input 
+                            className="text-[10px] text-on-surface-variant bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/4"
+                            value={m.strength}
+                            onChange={(e) => {
+                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, strength: e.target.value} : med);
+                              setDraft({...draft, medications: newMeds});
+                            }}
+                            placeholder="Strength"
+                          />
+                          <input 
+                            className="text-[10px] text-on-surface-variant bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/4"
+                            value={m.freq}
+                            onChange={(e) => {
+                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, freq: e.target.value} : med);
+                              setDraft({...draft, medications: newMeds});
+                            }}
+                            placeholder="Frequency"
+                          />
+                        </div>
+                        <button 
+                          onClick={() => {
+                            const newMeds = draft.medications.filter(med => med.id !== m.id);
+                            setDraft({...draft, medications: newMeds});
+                          }}
+                        >
+                          <Trash2 className="text-on-surface-variant hover:text-error transition-colors" size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <button 
+                    onClick={() => {
+                      const newMeds = [...draft.medications, { id: Date.now(), name: '', strength: '', freq: '' }];
+                      setDraft({...draft, medications: newMeds});
+                    }}
+                    className="mb-4 text-primary text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 hover:text-primary-container transition-all"
+                  >
+                    <Plus size={12} /> Add Medication
                   </button>
+
+                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Advice & Instructions</h4>
+                  <textarea 
+                    value={draft.plan}
+                    onChange={(e) => setDraft({...draft, plan: e.target.value})}
+                    className="text-sm text-on-surface-variant leading-relaxed bg-surface p-3 rounded-lg border border-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none w-full min-h-[80px] resize-y shadow-sm"
+                  />
                 </div>
               </div>
+            )}
+          </div>
+
+          {draft && (
+            <div className="mt-6 pt-6 border-t border-surface-container-low">
+              <button 
+                onClick={handleFinalReview}
+                className="w-full bg-primary text-on-primary py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all"
+              >
+                Generate Prescription & Sign →
+              </button>
             </div>
-          )) : (
-            <p className="text-xs text-on-surface-variant italic">No suggestions yet.</p>
           )}
         </div>
-
-        <div className="mt-auto pt-6">
-          <button 
-            onClick={handleGenerateDraft}
-            className="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold py-3 px-4 rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
-          >
-            <FileText size={20} /> Generate Final Draft
-          </button>
-        </div>
       </section>
+
     </div>
   );
 }

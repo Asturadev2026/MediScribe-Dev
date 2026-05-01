@@ -1,0 +1,30 @@
+Category,Number of Diseases,Disease IDs
+Cardiology,6,"IM002, IM003, IM023, IM037, IM038, IM098"
+Dermatology/Internal Medicine,5,"IM050, IM051, IM052, IM079, IM080"
+ENT/Internal Medicine,3,"IM025, IM027, IM049"
+Emergency Medicine/Allergy,1,IM086
+Emergency Medicine/Internal Medicine,1,IM083
+Emergency Medicine/Toxicology,2,"IM084, IM085"
+Endocrinology,10,"IM001, IM009, IM010, IM015, IM024, IM058, IM073, IM074, IM075, IM076"
+Endocrinology/Rheumatology,1,IM056
+Gastroenterology,13,"IM011, IM012, IM013, IM021, IM022, IM034, IM035, IM045, IM053, IM054, IM055, IM071, IM072"
+Gastroenterology/Surgery,1,IM044
+Hematology,1,IM014
+Hematology/Endocrinology,2,"IM057, IM100"
+Infectious Disease,15,"IM006, IM007, IM008, IM026, IM043, IM061, IM062, IM063, IM064, IM065, IM066, IM067, IM068, IM069, IM070"
+Infectious Disease/Neurology,1,IM097
+Internal Medicine,1,IM082
+Internal Medicine/Critical Care,1,IM087
+Internal Medicine/Endocrinology,1,IM088
+Internal Medicine/Infectious Disease,1,IM081
+Internal Medicine/Nephrology,1,IM089
+Nephrology,5,"IM017, IM018, IM059, IM060, IM090"
+Neurology,10,"IM016, IM039, IM040, IM041, IM042, IM091, IM092, IM093, IM094, IM095"
+Neurology/ENT,1,IM047
+Neurology/Infectious Disease,1,IM096
+Ophthalmology/Internal Medicine,1,IM048
+Orthopedics/Internal Medicine,1,IM046
+Psychiatry/Internal Medicine,3,"IM031, IM032, IM033"
+Pulmonology,5,"IM004, IM005, IM019, IM020, IM036"
+Pulmonology/Cardiology,1,IM099
+Rheumatology,5,"IM028, IM029, IM030, IM077, IM078"

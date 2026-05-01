@@ -1,0 +1,722 @@
+Disease ID,Disease Name,Symptom
+IM001,Type 2 Diabetes Mellitus,Polyuria
+IM001,Type 2 Diabetes Mellitus,polydipsia
+IM001,Type 2 Diabetes Mellitus,polyphagia
+IM001,Type 2 Diabetes Mellitus,unexplained weight loss
+IM001,Type 2 Diabetes Mellitus,fatigue
+IM001,Type 2 Diabetes Mellitus,blurred vision
+IM001,Type 2 Diabetes Mellitus,slow wound healing
+IM001,Type 2 Diabetes Mellitus,recurrent infections
+IM001,Type 2 Diabetes Mellitus,tingling in feet
+IM002,Essential Hypertension,Headache
+IM002,Essential Hypertension,dizziness
+IM002,Essential Hypertension,blurred vision
+IM002,Essential Hypertension,chest discomfort
+IM002,Essential Hypertension,palpitations
+IM002,Essential Hypertension,nosebleeds
+IM002,Essential Hypertension,fatigue
+IM002,Essential Hypertension,often asymptomatic
+IM003,Coronary Artery Disease,Chest pain on exertion
+IM003,Coronary Artery Disease,shortness of breath
+IM003,Coronary Artery Disease,sweating
+IM003,Coronary Artery Disease,left arm radiation
+IM003,Coronary Artery Disease,nausea
+IM003,Coronary Artery Disease,palpitations
+IM003,Coronary Artery Disease,fatigue
+IM004,Bronchial Asthma,Wheezing
+IM004,Bronchial Asthma,breathlessness
+IM004,Bronchial Asthma,chest tightness
+IM004,Bronchial Asthma,dry cough especially at night
+IM004,Bronchial Asthma,worsens with cold or dust
+IM005,Pulmonary Tuberculosis,Cough more than 2 weeks
+IM005,Pulmonary Tuberculosis,evening rise of fever
+IM005,Pulmonary Tuberculosis,weight loss
+IM005,Pulmonary Tuberculosis,night sweats
+IM005,Pulmonary Tuberculosis,hemoptysis
+IM005,Pulmonary Tuberculosis,loss of appetite
+IM006,Dengue Fever,High grade fever
+IM006,Dengue Fever,severe headache
+IM006,Dengue Fever,retro-orbital pain
+IM006,Dengue Fever,myalgia
+IM006,Dengue Fever,arthralgia
+IM006,Dengue Fever,rash
+IM006,Dengue Fever,bleeding gums
+IM006,Dengue Fever,abdominal pain
+IM007,Malaria (P. vivax),Cyclical fever with chills and rigors
+IM007,Malaria (P. vivax),sweating
+IM007,Malaria (P. vivax),headache
+IM007,Malaria (P. vivax),vomiting
+IM007,Malaria (P. vivax),splenomegaly
+IM007,Malaria (P. vivax),anemia
+IM007,Malaria (P. vivax),body ache
+IM008,Typhoid Fever,Step ladder fever
+IM008,Typhoid Fever,abdominal pain
+IM008,Typhoid Fever,constipation or diarrhea
+IM008,Typhoid Fever,rose spots
+IM008,Typhoid Fever,hepatosplenomegaly
+IM008,Typhoid Fever,headache
+IM008,Typhoid Fever,weakness
+IM009,Hypothyroidism,Weight gain
+IM009,Hypothyroidism,cold intolerance
+IM009,Hypothyroidism,fatigue
+IM009,Hypothyroidism,constipation
+IM009,Hypothyroidism,dry skin
+IM009,Hypothyroidism,hair loss
+IM009,Hypothyroidism,menstrual irregularities
+IM009,Hypothyroidism,depression
+IM009,Hypothyroidism,bradycardia
+IM010,Hyperthyroidism (Graves Disease),Weight loss
+IM010,Hyperthyroidism (Graves Disease),heat intolerance
+IM010,Hyperthyroidism (Graves Disease),palpitations
+IM010,Hyperthyroidism (Graves Disease),tremors
+IM010,Hyperthyroidism (Graves Disease),anxiety
+IM010,Hyperthyroidism (Graves Disease),increased appetite
+IM010,Hyperthyroidism (Graves Disease),diarrhea
+IM010,Hyperthyroidism (Graves Disease),exophthalmos
+IM010,Hyperthyroidism (Graves Disease),goiter
+IM011,Acute Gastroenteritis,Loose stools
+IM011,Acute Gastroenteritis,vomiting
+IM011,Acute Gastroenteritis,abdominal cramps
+IM011,Acute Gastroenteritis,fever
+IM011,Acute Gastroenteritis,dehydration
+IM011,Acute Gastroenteritis,weakness
+IM011,Acute Gastroenteritis,loss of appetite
+IM012,Peptic Ulcer Disease,Burning epigastric pain
+IM012,Peptic Ulcer Disease,postprandial discomfort
+IM012,Peptic Ulcer Disease,nausea
+IM012,Peptic Ulcer Disease,bloating
+IM012,Peptic Ulcer Disease,hematemesis
+IM012,Peptic Ulcer Disease,melena
+IM012,Peptic Ulcer Disease,weight loss
+IM013,GERD,Heartburn
+IM013,GERD,acid regurgitation
+IM013,GERD,chest pain
+IM013,GERD,chronic cough
+IM013,GERD,hoarseness
+IM013,GERD,dysphagia
+IM013,GERD,sour taste in mouth
+IM014,Iron Deficiency Anemia,Fatigue
+IM014,Iron Deficiency Anemia,pallor
+IM014,Iron Deficiency Anemia,breathlessness
+IM014,Iron Deficiency Anemia,palpitations
+IM014,Iron Deficiency Anemia,brittle nails
+IM014,Iron Deficiency Anemia,glossitis
+IM014,Iron Deficiency Anemia,pica
+IM014,Iron Deficiency Anemia,dizziness
+IM014,Iron Deficiency Anemia,headache
+IM015,Vitamin D Deficiency,Bone pain
+IM015,Vitamin D Deficiency,muscle weakness
+IM015,Vitamin D Deficiency,fatigue
+IM015,Vitamin D Deficiency,mood changes
+IM015,Vitamin D Deficiency,frequent infections
+IM015,Vitamin D Deficiency,hair loss
+IM015,Vitamin D Deficiency,slow wound healing
+IM016,Migraine,Unilateral throbbing headache
+IM016,Migraine,photophobia
+IM016,Migraine,phonophobia
+IM016,Migraine,nausea
+IM016,Migraine,vomiting
+IM016,Migraine,aura
+IM016,Migraine,visual disturbances
+IM017,Urinary Tract Infection,Burning micturition
+IM017,Urinary Tract Infection,frequency
+IM017,Urinary Tract Infection,urgency
+IM017,Urinary Tract Infection,suprapubic pain
+IM017,Urinary Tract Infection,fever
+IM017,Urinary Tract Infection,hematuria
+IM017,Urinary Tract Infection,cloudy urine
+IM017,Urinary Tract Infection,low back pain
+IM018,Chronic Kidney Disease,Fatigue
+IM018,Chronic Kidney Disease,swelling of feet
+IM018,Chronic Kidney Disease,decreased urine output
+IM018,Chronic Kidney Disease,nausea
+IM018,Chronic Kidney Disease,itching
+IM018,Chronic Kidney Disease,breathlessness
+IM018,Chronic Kidney Disease,anemia
+IM018,Chronic Kidney Disease,hypertension
+IM019,Acute Bronchitis,Productive cough
+IM019,Acute Bronchitis,low grade fever
+IM019,Acute Bronchitis,chest discomfort
+IM019,Acute Bronchitis,wheezing
+IM019,Acute Bronchitis,fatigue
+IM019,Acute Bronchitis,sore throat
+IM019,Acute Bronchitis,runny nose
+IM020,Community Acquired Pneumonia,High fever with chills
+IM020,Community Acquired Pneumonia,productive cough
+IM020,Community Acquired Pneumonia,pleuritic chest pain
+IM020,Community Acquired Pneumonia,breathlessness
+IM020,Community Acquired Pneumonia,tachypnea
+IM020,Community Acquired Pneumonia,fatigue
+IM020,Community Acquired Pneumonia,confusion in elderly
+IM021,Hepatitis A,Jaundice
+IM021,Hepatitis A,fatigue
+IM021,Hepatitis A,nausea
+IM021,Hepatitis A,vomiting
+IM021,Hepatitis A,abdominal pain
+IM021,Hepatitis A,dark urine
+IM021,Hepatitis A,pale stools
+IM021,Hepatitis A,fever
+IM021,Hepatitis A,loss of appetite
+IM022,Hepatitis B,Jaundice
+IM022,Hepatitis B,fatigue
+IM022,Hepatitis B,joint pain
+IM022,Hepatitis B,nausea
+IM022,Hepatitis B,abdominal discomfort
+IM022,Hepatitis B,dark urine
+IM022,Hepatitis B,often asymptomatic
+IM022,Hepatitis B,hepatomegaly
+IM023,Dyslipidemia,Mostly asymptomatic
+IM023,Dyslipidemia,xanthomas
+IM023,Dyslipidemia,chest pain if CAD
+IM023,Dyslipidemia,often detected on routine screening
+IM024,Obesity,Excessive weight
+IM024,Obesity,breathlessness on exertion
+IM024,Obesity,joint pain
+IM024,Obesity,snoring
+IM024,Obesity,fatigue
+IM024,Obesity,low self-esteem
+IM024,Obesity,sweating
+IM025,Acute Sinusitis,Facial pain
+IM025,Acute Sinusitis,nasal congestion
+IM025,Acute Sinusitis,purulent nasal discharge
+IM025,Acute Sinusitis,headache
+IM025,Acute Sinusitis,postnasal drip
+IM025,Acute Sinusitis,reduced smell
+IM025,Acute Sinusitis,fever
+IM026,Pharyngitis (Bacterial),Sore throat
+IM026,Pharyngitis (Bacterial),painful swallowing
+IM026,Pharyngitis (Bacterial),fever
+IM026,Pharyngitis (Bacterial),swollen tonsils with exudate
+IM026,Pharyngitis (Bacterial),cervical lymphadenopathy
+IM026,Pharyngitis (Bacterial),headache
+IM027,Acute Otitis Media,Ear pain
+IM027,Acute Otitis Media,fever
+IM027,Acute Otitis Media,hearing loss
+IM027,Acute Otitis Media,ear discharge
+IM027,Acute Otitis Media,irritability
+IM027,Acute Otitis Media,tinnitus
+IM027,Acute Otitis Media,vertigo
+IM028,Rheumatoid Arthritis,Symmetrical joint pain and swelling
+IM028,Rheumatoid Arthritis,morning stiffness more than 1 hour
+IM028,Rheumatoid Arthritis,fatigue
+IM028,Rheumatoid Arthritis,low grade fever
+IM028,Rheumatoid Arthritis,rheumatoid nodules
+IM029,Osteoarthritis,Joint pain worse with activity
+IM029,Osteoarthritis,stiffness less than 30 min
+IM029,Osteoarthritis,crepitus
+IM029,Osteoarthritis,joint swelling
+IM029,Osteoarthritis,decreased range of motion
+IM029,Osteoarthritis,deformity
+IM030,Gout,Acute monoarticular arthritis
+IM030,Gout,severe pain in big toe
+IM030,Gout,redness
+IM030,Gout,warmth
+IM030,Gout,swelling
+IM030,Gout,tophi
+IM030,Gout,recurrent attacks
+IM031,Anxiety Disorder,Excessive worry
+IM031,Anxiety Disorder,restlessness
+IM031,Anxiety Disorder,palpitations
+IM031,Anxiety Disorder,sweating
+IM031,Anxiety Disorder,tremors
+IM031,Anxiety Disorder,sleep disturbance
+IM031,Anxiety Disorder,irritability
+IM031,Anxiety Disorder,muscle tension
+IM032,Depression,Persistent sadness
+IM032,Depression,loss of interest
+IM032,Depression,fatigue
+IM032,Depression,sleep changes
+IM032,Depression,appetite changes
+IM032,Depression,guilt
+IM032,Depression,poor concentration
+IM032,Depression,suicidal thoughts
+IM033,Insomnia,Difficulty falling asleep
+IM033,Insomnia,frequent awakening
+IM033,Insomnia,early morning awakening
+IM033,Insomnia,daytime fatigue
+IM033,Insomnia,irritability
+IM033,Insomnia,poor concentration
+IM034,Acute Pancreatitis,Severe epigastric pain radiating to back
+IM034,Acute Pancreatitis,nausea
+IM034,Acute Pancreatitis,vomiting
+IM034,Acute Pancreatitis,fever
+IM034,Acute Pancreatitis,abdominal distension
+IM034,Acute Pancreatitis,tachycardia
+IM034,Acute Pancreatitis,jaundice
+IM035,Chronic Liver Disease,Jaundice
+IM035,Chronic Liver Disease,ascites
+IM035,Chronic Liver Disease,pedal edema
+IM035,Chronic Liver Disease,fatigue
+IM035,Chronic Liver Disease,easy bruising
+IM035,Chronic Liver Disease,hematemesis
+IM035,Chronic Liver Disease,altered sensorium
+IM035,Chronic Liver Disease,palmar erythema
+IM035,Chronic Liver Disease,spider nevi
+IM036,COPD,Chronic cough with sputum
+IM036,COPD,progressive breathlessness
+IM036,COPD,wheezing
+IM036,COPD,chest tightness
+IM036,COPD,frequent exacerbations
+IM036,COPD,weight loss
+IM037,Heart Failure,Breathlessness on exertion
+IM037,Heart Failure,orthopnea
+IM037,Heart Failure,PND
+IM037,Heart Failure,pedal edema
+IM037,Heart Failure,fatigue
+IM037,Heart Failure,palpitations
+IM037,Heart Failure,decreased exercise tolerance
+IM037,Heart Failure,cough
+IM038,Atrial Fibrillation,Irregular palpitations
+IM038,Atrial Fibrillation,breathlessness
+IM038,Atrial Fibrillation,fatigue
+IM038,Atrial Fibrillation,dizziness
+IM038,Atrial Fibrillation,chest discomfort
+IM038,Atrial Fibrillation,syncope
+IM038,Atrial Fibrillation,exercise intolerance
+IM039,Stroke (Ischemic),Sudden weakness one side
+IM039,Stroke (Ischemic),slurred speech
+IM039,Stroke (Ischemic),facial droop
+IM039,Stroke (Ischemic),vision loss
+IM039,Stroke (Ischemic),severe headache
+IM039,Stroke (Ischemic),loss of balance
+IM039,Stroke (Ischemic),confusion
+IM040,Epilepsy,Recurrent seizures
+IM040,Epilepsy,loss of consciousness
+IM040,Epilepsy,jerky movements
+IM040,Epilepsy,tongue bite
+IM040,Epilepsy,urinary incontinence
+IM040,Epilepsy,post ictal confusion
+IM040,Epilepsy,aura
+IM041,Parkinson Disease,Resting tremor
+IM041,Parkinson Disease,bradykinesia
+IM041,Parkinson Disease,rigidity
+IM041,Parkinson Disease,postural instability
+IM041,Parkinson Disease,masked face
+IM041,Parkinson Disease,shuffling gait
+IM041,Parkinson Disease,micrographia
+IM041,Parkinson Disease,depression
+IM042,Alzheimer Disease,Progressive memory loss
+IM042,Alzheimer Disease,language difficulties
+IM042,Alzheimer Disease,disorientation
+IM042,Alzheimer Disease,mood changes
+IM042,Alzheimer Disease,poor judgment
+IM042,Alzheimer Disease,behavioral changes
+IM043,Cellulitis,Redness
+IM043,Cellulitis,warmth
+IM043,Cellulitis,swelling
+IM043,Cellulitis,pain
+IM043,Cellulitis,fever
+IM043,Cellulitis,regional lymphadenopathy
+IM043,Cellulitis,blister formation
+IM043,Cellulitis,skin ulceration
+IM044,Acute Appendicitis,Periumbilical pain shifting to RIF
+IM044,Acute Appendicitis,nausea
+IM044,Acute Appendicitis,vomiting
+IM044,Acute Appendicitis,anorexia
+IM044,Acute Appendicitis,fever
+IM044,Acute Appendicitis,rebound tenderness
+IM044,Acute Appendicitis,McBurney point tenderness
+IM045,Cholelithiasis with Cholecystitis,Right upper quadrant pain
+IM045,Cholelithiasis with Cholecystitis,fatty food intolerance
+IM045,Cholelithiasis with Cholecystitis,nausea
+IM045,Cholelithiasis with Cholecystitis,vomiting
+IM045,Cholelithiasis with Cholecystitis,fever
+IM045,Cholelithiasis with Cholecystitis,jaundice
+IM045,Cholelithiasis with Cholecystitis,Murphy sign positive
+IM046,Lower Back Pain,Localized back pain
+IM046,Lower Back Pain,stiffness
+IM046,Lower Back Pain,radiation to legs
+IM046,Lower Back Pain,muscle spasm
+IM046,Lower Back Pain,restricted movement
+IM046,Lower Back Pain,numbness
+IM046,Lower Back Pain,tingling
+IM047,Vertigo (BPPV),Spinning sensation with head movement
+IM047,Vertigo (BPPV),nausea
+IM047,Vertigo (BPPV),vomiting
+IM047,Vertigo (BPPV),imbalance
+IM047,Vertigo (BPPV),brief episodes
+IM047,Vertigo (BPPV),no hearing loss
+IM048,Conjunctivitis (Viral),Red eye
+IM048,Conjunctivitis (Viral),watery discharge
+IM048,Conjunctivitis (Viral),gritty sensation
+IM048,Conjunctivitis (Viral),photophobia
+IM048,Conjunctivitis (Viral),mild pain
+IM048,Conjunctivitis (Viral),eyelid swelling
+IM048,Conjunctivitis (Viral),often bilateral
+IM049,Allergic Rhinitis,Sneezing
+IM049,Allergic Rhinitis,runny nose
+IM049,Allergic Rhinitis,nasal itching
+IM049,Allergic Rhinitis,watery eyes
+IM049,Allergic Rhinitis,postnasal drip
+IM049,Allergic Rhinitis,congestion
+IM049,Allergic Rhinitis,throat irritation
+IM050,Skin Allergy/Urticaria,Itchy raised wheals
+IM050,Skin Allergy/Urticaria,redness
+IM050,Skin Allergy/Urticaria,swelling
+IM050,Skin Allergy/Urticaria,angioedema
+IM050,Skin Allergy/Urticaria,burning sensation
+IM050,Skin Allergy/Urticaria,transient lesions
+IM050,Skin Allergy/Urticaria,dermographism
+IM051,Fungal Skin Infection (Tinea),Itchy ring shaped rash
+IM051,Fungal Skin Infection (Tinea),scaling
+IM051,Fungal Skin Infection (Tinea),central clearing
+IM051,Fungal Skin Infection (Tinea),skin discoloration
+IM051,Fungal Skin Infection (Tinea),spreads to other areas
+IM051,Fungal Skin Infection (Tinea),nail changes
+IM052,Acne Vulgaris,Comedones
+IM052,Acne Vulgaris,papules
+IM052,Acne Vulgaris,pustules
+IM052,Acne Vulgaris,nodules
+IM052,Acne Vulgaris,cysts
+IM052,Acne Vulgaris,scarring
+IM052,Acne Vulgaris,oily skin
+IM052,Acne Vulgaris,post inflammatory hyperpigmentation
+IM053,Hemorrhoids,Bleeding per rectum
+IM053,Hemorrhoids,anal pain
+IM053,Hemorrhoids,prolapsed mass
+IM053,Hemorrhoids,itching
+IM053,Hemorrhoids,mucus discharge
+IM053,Hemorrhoids,sensation of incomplete evacuation
+IM054,Constipation,Hard stools
+IM054,Constipation,infrequent bowel movements
+IM054,Constipation,straining
+IM054,Constipation,sensation of incomplete evacuation
+IM054,Constipation,bloating
+IM054,Constipation,abdominal discomfort
+IM055,Irritable Bowel Syndrome,Abdominal pain
+IM055,Irritable Bowel Syndrome,bloating
+IM055,Irritable Bowel Syndrome,alternating constipation and diarrhea
+IM055,Irritable Bowel Syndrome,mucus in stools
+IM055,Irritable Bowel Syndrome,relief on defecation
+IM055,Irritable Bowel Syndrome,no weight loss
+IM056,Hyperuricemia,Often asymptomatic
+IM056,Hyperuricemia,joint pain
+IM056,Hyperuricemia,kidney stones
+IM056,Hyperuricemia,tophi formation
+IM056,Hyperuricemia,gout flares
+IM056,Hyperuricemia,renal dysfunction
+IM057,Vitamin B12 Deficiency,Fatigue
+IM057,Vitamin B12 Deficiency,peripheral neuropathy
+IM057,Vitamin B12 Deficiency,glossitis
+IM057,Vitamin B12 Deficiency,memory impairment
+IM057,Vitamin B12 Deficiency,mood changes
+IM057,Vitamin B12 Deficiency,weakness
+IM057,Vitamin B12 Deficiency,pallor
+IM057,Vitamin B12 Deficiency,balance problems
+IM058,Polycystic Ovarian Syndrome,Irregular periods
+IM058,Polycystic Ovarian Syndrome,hirsutism
+IM058,Polycystic Ovarian Syndrome,acne
+IM058,Polycystic Ovarian Syndrome,weight gain
+IM058,Polycystic Ovarian Syndrome,infertility
+IM058,Polycystic Ovarian Syndrome,hair loss
+IM058,Polycystic Ovarian Syndrome,acanthosis nigricans
+IM058,Polycystic Ovarian Syndrome,mood changes
+IM059,Acute Cystitis,Burning micturition
+IM059,Acute Cystitis,frequency
+IM059,Acute Cystitis,urgency
+IM059,Acute Cystitis,suprapubic pain
+IM059,Acute Cystitis,hematuria
+IM059,Acute Cystitis,cloudy urine
+IM059,Acute Cystitis,low grade fever
+IM060,Nephrotic Syndrome,Generalized swelling
+IM060,Nephrotic Syndrome,frothy urine
+IM060,Nephrotic Syndrome,periorbital puffiness
+IM060,Nephrotic Syndrome,weight gain
+IM060,Nephrotic Syndrome,fatigue
+IM060,Nephrotic Syndrome,decreased urine output
+IM060,Nephrotic Syndrome,abdominal distension
+IM061,Cholera,Profuse rice water stools
+IM061,Cholera,severe dehydration
+IM061,Cholera,vomiting
+IM061,Cholera,muscle cramps
+IM061,Cholera,hypotension
+IM061,Cholera,lethargy
+IM061,Cholera,anuria
+IM062,Leptospirosis,High fever
+IM062,Leptospirosis,severe myalgia (calf)
+IM062,Leptospirosis,conjunctival suffusion
+IM062,Leptospirosis,jaundice
+IM062,Leptospirosis,renal failure
+IM062,Leptospirosis,hemorrhage
+IM062,Leptospirosis,headache
+IM063,Scrub Typhus,Fever
+IM063,Scrub Typhus,headache
+IM063,Scrub Typhus,myalgia
+IM063,Scrub Typhus,eschar at bite site
+IM063,Scrub Typhus,lymphadenopathy
+IM063,Scrub Typhus,rash
+IM063,Scrub Typhus,hepatosplenomegaly
+IM063,Scrub Typhus,ARDS in severe
+IM064,Chikungunya,High fever
+IM064,Chikungunya,severe joint pain
+IM064,Chikungunya,rash
+IM064,Chikungunya,headache
+IM064,Chikungunya,myalgia
+IM064,Chikungunya,fatigue
+IM064,Chikungunya,persistent arthritis
+IM064,Chikungunya,conjunctivitis
+IM065,H1N1 Influenza,High fever
+IM065,H1N1 Influenza,cough
+IM065,H1N1 Influenza,sore throat
+IM065,H1N1 Influenza,body ache
+IM065,H1N1 Influenza,headache
+IM065,H1N1 Influenza,fatigue
+IM065,H1N1 Influenza,nasal congestion
+IM065,H1N1 Influenza,breathlessness if severe
+IM066,COVID-19,Fever
+IM066,COVID-19,dry cough
+IM066,COVID-19,loss of taste and smell
+IM066,COVID-19,fatigue
+IM066,COVID-19,breathlessness
+IM066,COVID-19,sore throat
+IM066,COVID-19,headache
+IM066,COVID-19,body ache
+IM066,COVID-19,diarrhea
+IM067,Amoebiasis,Bloody diarrhea
+IM067,Amoebiasis,abdominal pain
+IM067,Amoebiasis,fever
+IM067,Amoebiasis,weight loss
+IM067,Amoebiasis,tenesmus
+IM067,Amoebiasis,liver abscess symptoms
+IM067,Amoebiasis,right shoulder pain
+IM068,Giardiasis,Foul smelling diarrhea
+IM068,Giardiasis,bloating
+IM068,Giardiasis,abdominal cramps
+IM068,Giardiasis,flatulence
+IM068,Giardiasis,weight loss
+IM068,Giardiasis,malabsorption
+IM068,Giardiasis,fatigue
+IM069,Kala Azar (Visceral Leishmaniasis),Prolonged fever
+IM069,Kala Azar (Visceral Leishmaniasis),hepatosplenomegaly
+IM069,Kala Azar (Visceral Leishmaniasis),weight loss
+IM069,Kala Azar (Visceral Leishmaniasis),anemia
+IM069,Kala Azar (Visceral Leishmaniasis),hyperpigmentation
+IM069,Kala Azar (Visceral Leishmaniasis),pancytopenia
+IM069,Kala Azar (Visceral Leishmaniasis),lymphadenopathy
+IM070,Filariasis,Lymphedema
+IM070,Filariasis,elephantiasis
+IM070,Filariasis,hydrocele
+IM070,Filariasis,recurrent fever
+IM070,Filariasis,lymphangitis
+IM070,Filariasis,chyluria
+IM070,Filariasis,eosinophilia
+IM071,Acute Hepatitis E,Jaundice
+IM071,Acute Hepatitis E,fatigue
+IM071,Acute Hepatitis E,nausea
+IM071,Acute Hepatitis E,abdominal pain
+IM071,Acute Hepatitis E,dark urine
+IM071,Acute Hepatitis E,fever
+IM071,Acute Hepatitis E,severe in pregnancy with fulminant hepatic failure
+IM072,Acute Cholangitis,Charcot triad - fever with chills
+IM072,Acute Cholangitis,RUQ pain
+IM072,Acute Cholangitis,jaundice
+IM072,Acute Cholangitis,hypotension
+IM072,Acute Cholangitis,altered mental status (Reynolds pentad)
+IM073,Diabetic Ketoacidosis,Polyuria
+IM073,Diabetic Ketoacidosis,polydipsia
+IM073,Diabetic Ketoacidosis,vomiting
+IM073,Diabetic Ketoacidosis,abdominal pain
+IM073,Diabetic Ketoacidosis,kussmaul breathing
+IM073,Diabetic Ketoacidosis,fruity breath
+IM073,Diabetic Ketoacidosis,dehydration
+IM073,Diabetic Ketoacidosis,altered sensorium
+IM074,Hypoglycemia,Sweating
+IM074,Hypoglycemia,palpitations
+IM074,Hypoglycemia,tremors
+IM074,Hypoglycemia,hunger
+IM074,Hypoglycemia,confusion
+IM074,Hypoglycemia,seizures
+IM074,Hypoglycemia,loss of consciousness
+IM074,Hypoglycemia,slurred speech
+IM075,Cushing Syndrome,Central obesity
+IM075,Cushing Syndrome,moon face
+IM075,Cushing Syndrome,buffalo hump
+IM075,Cushing Syndrome,purple striae
+IM075,Cushing Syndrome,easy bruising
+IM075,Cushing Syndrome,hypertension
+IM075,Cushing Syndrome,hyperglycemia
+IM075,Cushing Syndrome,weakness
+IM076,Addison Disease,Fatigue
+IM076,Addison Disease,weight loss
+IM076,Addison Disease,hyperpigmentation
+IM076,Addison Disease,hypotension
+IM076,Addison Disease,salt craving
+IM076,Addison Disease,nausea
+IM076,Addison Disease,vomiting
+IM076,Addison Disease,hypoglycemia
+IM076,Addison Disease,electrolyte imbalance
+IM077,SLE (Systemic Lupus Erythematosus),Malar rash
+IM077,SLE (Systemic Lupus Erythematosus),photosensitivity
+IM077,SLE (Systemic Lupus Erythematosus),arthritis
+IM077,SLE (Systemic Lupus Erythematosus),oral ulcers
+IM077,SLE (Systemic Lupus Erythematosus),alopecia
+IM077,SLE (Systemic Lupus Erythematosus),fever
+IM077,SLE (Systemic Lupus Erythematosus),fatigue
+IM077,SLE (Systemic Lupus Erythematosus),renal involvement
+IM077,SLE (Systemic Lupus Erythematosus),neurological symptoms
+IM078,Ankylosing Spondylitis,Chronic low back pain
+IM078,Ankylosing Spondylitis,morning stiffness
+IM078,Ankylosing Spondylitis,sacroiliac pain
+IM078,Ankylosing Spondylitis,restricted spine movement
+IM078,Ankylosing Spondylitis,kyphosis
+IM078,Ankylosing Spondylitis,peripheral arthritis
+IM079,Psoriasis,Silvery scaly plaques
+IM079,Psoriasis,itching
+IM079,Psoriasis,joint pain
+IM079,Psoriasis,nail pitting
+IM079,Psoriasis,scalp involvement
+IM079,Psoriasis,Auspitz sign
+IM079,Psoriasis,Koebner phenomenon
+IM080,Eczema,Itching
+IM080,Eczema,dry skin
+IM080,Eczema,redness
+IM080,Eczema,oozing
+IM080,Eczema,crusting
+IM080,Eczema,lichenification
+IM080,Eczema,flexural distribution
+IM080,Eczema,family history of atopy
+IM081,Pyrexia of Unknown Origin,Fever more than 3 weeks
+IM081,Pyrexia of Unknown Origin,undocumented cause despite investigation
+IM081,Pyrexia of Unknown Origin,weight loss
+IM081,Pyrexia of Unknown Origin,fatigue
+IM081,Pyrexia of Unknown Origin,night sweats
+IM082,Dehydration,Thirst
+IM082,Dehydration,dry mouth
+IM082,Dehydration,decreased urine output
+IM082,Dehydration,dizziness
+IM082,Dehydration,weakness
+IM082,Dehydration,sunken eyes
+IM082,Dehydration,decreased skin turgor
+IM082,Dehydration,tachycardia
+IM083,Heat Stroke,High body temperature
+IM083,Heat Stroke,hot dry skin
+IM083,Heat Stroke,altered mental status
+IM083,Heat Stroke,tachycardia
+IM083,Heat Stroke,hypotension
+IM083,Heat Stroke,seizures
+IM083,Heat Stroke,multi organ failure
+IM084,Snake Bite,Local pain swelling
+IM084,Snake Bite,fang marks
+IM084,Snake Bite,bleeding
+IM084,Snake Bite,neuroparalysis
+IM084,Snake Bite,ptosis
+IM084,Snake Bite,dyspnea
+IM084,Snake Bite,hematuria
+IM084,Snake Bite,ARF
+IM084,Snake Bite,DIC
+IM085,Organophosphorus Poisoning,SLUDGE - salivation
+IM085,Organophosphorus Poisoning,lacrimation
+IM085,Organophosphorus Poisoning,urination
+IM085,Organophosphorus Poisoning,defecation
+IM085,Organophosphorus Poisoning,GI symptoms
+IM085,Organophosphorus Poisoning,emesis
+IM085,Organophosphorus Poisoning,miosis
+IM085,Organophosphorus Poisoning,bradycardia
+IM085,Organophosphorus Poisoning,fasciculations
+IM086,Anaphylaxis,Urticaria
+IM086,Anaphylaxis,angioedema
+IM086,Anaphylaxis,bronchospasm
+IM086,Anaphylaxis,hypotension
+IM086,Anaphylaxis,tachycardia
+IM086,Anaphylaxis,vomiting
+IM086,Anaphylaxis,loss of consciousness
+IM086,Anaphylaxis,stridor
+IM087,Sepsis,Fever or hypothermia
+IM087,Sepsis,tachycardia
+IM087,Sepsis,tachypnea
+IM087,Sepsis,hypotension
+IM087,Sepsis,altered mental status
+IM087,Sepsis,oliguria
+IM087,Sepsis,mottled skin
+IM088,Hyponatremia,Nausea
+IM088,Hyponatremia,headache
+IM088,Hyponatremia,confusion
+IM088,Hyponatremia,seizures
+IM088,Hyponatremia,lethargy
+IM088,Hyponatremia,coma
+IM088,Hyponatremia,fatigue
+IM088,Hyponatremia,muscle cramps
+IM088,Hyponatremia,depending on severity
+IM089,Hyperkalemia,Often asymptomatic
+IM089,Hyperkalemia,muscle weakness
+IM089,Hyperkalemia,palpitations
+IM089,Hyperkalemia,ECG changes
+IM089,Hyperkalemia,paralysis
+IM089,Hyperkalemia,cardiac arrest if severe
+IM090,Acute Kidney Injury,Decreased urine output
+IM090,Acute Kidney Injury,swelling
+IM090,Acute Kidney Injury,fatigue
+IM090,Acute Kidney Injury,nausea
+IM090,Acute Kidney Injury,confusion
+IM090,Acute Kidney Injury,breathlessness
+IM090,Acute Kidney Injury,electrolyte imbalances
+IM091,Bell Palsy,Sudden facial weakness
+IM091,Bell Palsy,drooping mouth
+IM091,Bell Palsy,inability to close eye
+IM091,Bell Palsy,loss of taste
+IM091,Bell Palsy,hyperacusis
+IM091,Bell Palsy,post auricular pain
+IM092,Trigeminal Neuralgia,Severe lancinating facial pain
+IM092,Trigeminal Neuralgia,electric shock like
+IM092,Trigeminal Neuralgia,triggered by touch
+IM092,Trigeminal Neuralgia,brief episodes
+IM092,Trigeminal Neuralgia,V2 V3 distribution
+IM093,Multiple Sclerosis,Optic neuritis
+IM093,Multiple Sclerosis,weakness
+IM093,Multiple Sclerosis,numbness
+IM093,Multiple Sclerosis,ataxia
+IM093,Multiple Sclerosis,bladder dysfunction
+IM093,Multiple Sclerosis,fatigue
+IM093,Multiple Sclerosis,cognitive impairment
+IM093,Multiple Sclerosis,Lhermitte sign
+IM094,Myasthenia Gravis,Fluctuating muscle weakness
+IM094,Myasthenia Gravis,ptosis
+IM094,Myasthenia Gravis,diplopia
+IM094,Myasthenia Gravis,dysphagia
+IM094,Myasthenia Gravis,dysarthria
+IM094,Myasthenia Gravis,fatigability
+IM094,Myasthenia Gravis,respiratory weakness in crisis
+IM095,Guillain-Barre Syndrome,Ascending symmetrical weakness
+IM095,Guillain-Barre Syndrome,areflexia
+IM095,Guillain-Barre Syndrome,paresthesias
+IM095,Guillain-Barre Syndrome,autonomic dysfunction
+IM095,Guillain-Barre Syndrome,respiratory failure
+IM095,Guillain-Barre Syndrome,post infection
+IM096,Meningitis (Bacterial),Fever
+IM096,Meningitis (Bacterial),severe headache
+IM096,Meningitis (Bacterial),neck stiffness
+IM096,Meningitis (Bacterial),photophobia
+IM096,Meningitis (Bacterial),vomiting
+IM096,Meningitis (Bacterial),altered sensorium
+IM096,Meningitis (Bacterial),seizures
+IM096,Meningitis (Bacterial),petechial rash
+IM097,Cerebral Malaria,High fever
+IM097,Cerebral Malaria,altered consciousness
+IM097,Cerebral Malaria,seizures
+IM097,Cerebral Malaria,coma
+IM097,Cerebral Malaria,focal neurological signs
+IM097,Cerebral Malaria,severe anemia
+IM097,Cerebral Malaria,jaundice
+IM097,Cerebral Malaria,ARF
+IM098,Acute Coronary Syndrome,Severe chest pain at rest
+IM098,Acute Coronary Syndrome,radiation to arm jaw
+IM098,Acute Coronary Syndrome,sweating
+IM098,Acute Coronary Syndrome,nausea
+IM098,Acute Coronary Syndrome,breathlessness
+IM098,Acute Coronary Syndrome,anxiety
+IM098,Acute Coronary Syndrome,hypotension
+IM099,Pulmonary Embolism,Sudden breathlessness
+IM099,Pulmonary Embolism,pleuritic chest pain
+IM099,Pulmonary Embolism,tachycardia
+IM099,Pulmonary Embolism,hypotension
+IM099,Pulmonary Embolism,hemoptysis
+IM099,Pulmonary Embolism,syncope
+IM099,Pulmonary Embolism,leg swelling
+IM100,Iron Overload (Hemochromatosis),Fatigue
+IM100,Iron Overload (Hemochromatosis),joint pain
+IM100,Iron Overload (Hemochromatosis),bronze skin
+IM100,Iron Overload (Hemochromatosis),diabetes
+IM100,Iron Overload (Hemochromatosis),cirrhosis
+IM100,Iron Overload (Hemochromatosis),cardiomyopathy
+IM100,Iron Overload (Hemochromatosis),hypogonadism
+IM100,Iron Overload (Hemochromatosis),abdominal pain

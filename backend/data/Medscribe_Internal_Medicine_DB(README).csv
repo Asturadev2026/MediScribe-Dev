@@ -1,0 +1,23 @@
+MEDSCRIBE - Internal Medicine Consultation Database,,
+,,
+Purpose,,
+Reference database for DNB Internal Medicine consultations from Indian clinical perspective. Designed to serve as the knowledge base for the Medscribe RAG demo system.,,
+,,
+Sheet Structure,,
+Sheet Name,Description,Records
+Master_Disease_DB,"Primary database with 100 diseases mapped to symptoms, medicines, tests, and precautions",100
+Symptoms_Lookup,Normalized symptoms table for symptom-to-disease retrieval,721
+Medicines_Lookup,Normalized medicine table for prescription retrieval,441
+Tests_Lookup,Normalized diagnostic tests table,660
+Consultation_Template,Standard consultation form template,28 fields
+Sample_Consultations,50 sample consultation records for RAG training,50
+Category_Index,Disease categorization summary,29
+,,
+,,
+Coverage,,
+Total diseases: 100,,
+Total medical specialties: 29,,
+"Geographic context: Indian clinical practice (includes tropical diseases like Dengue, Malaria, Typhoid, Kala Azar, Scrub Typhus)",,
+,,
+Disclaimer,,
+This is a demonstration database for system testing. Drug dosages and protocols are for reference only and not for actual clinical use.,,

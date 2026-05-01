@@ -57,3 +57,38 @@
 body {
   @apply font-sans bg-surface text-on-surface antialiased;
 }
+
+@media print {
+  /* Hide everything except the prescription pad container */
+  nav, header, aside, footer, .print\:hidden, .w-1\/3 {
+    display: none !important;
+  }
+
+  /* Reset layout for printing */
+  main, .w-2\/3, .p-8 {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  body, .bg-surface {
+    background-color: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #prescription-pad {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Ensure text is black for clarity */
+  .text-on-surface-variant, .text-outline {
+    color: black !important;
+  }
+}

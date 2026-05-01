@@ -12,3 +12,8 @@ scikit-learn
 openai-whisper
 setuptools-rust
 faster-whisper
+pandas
+pyannote.audio
+huggingface-hub
+google-generativeai
+python-dotenv

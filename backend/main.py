@@ -14,8 +14,10 @@ from services.vad_service import VADService
 from services.asr_service import ASRService
 from services.diarization_service import DiarizationService
 from services.ner_service import NERService
+from services.medicine_db_service import MedicineDBService
 from services.rag_service import RAGService
 from services.role_classifier import RoleClassifier
+from services.summarizer_service import SummarizerService
 
 # 1. Setup Logging
 logging.basicConfig(level=logging.INFO)
@@ -40,13 +42,15 @@ vad_service = VADService()
 asr_service = ASRService()
 diarization_service = DiarizationService()
 ner_service = NERService()
-rag_service = RAGService()
+medicine_db_service = MedicineDBService()
+rag_service = RAGService(medicine_db_service)
 role_classifier = RoleClassifier()
+summarizer_service = SummarizerService()
 logger.info("All ML Models Initialized Successfully")
 
 # 4. Kafka Init (Optional for local testing)
 try:
-    producer = KafkaProducer(
+    producer = KafkaProducer( 
         bootstrap_servers=['localhost:9092'],
         value_serializer=lambda v: json.dumps(v).encode('utf-8')
     )
@@ -269,23 +273,30 @@ class AudioProcessor:
                     )
 
                     if suggestions["diagnoses"]:
-                        sessions[self.consultation_id][
-                            "suggestions"
-                        ]["diagnoses"].extend(
-                            suggestions["diagnoses"]
-                        )
+                        # Maintain unique diagnoses in session
+                        existing_diagnoses = sessions[self.consultation_id]["suggestions"]["diagnoses"]
+                        existing_ids = {d["id"] for d in existing_diagnoses}
+                        
+                        for d in suggestions["diagnoses"]:
+                            if d["id"] not in existing_ids:
+                                existing_diagnoses.append(d)
+                                existing_ids.add(d["id"])
 
-                        sessions[self.consultation_id][
-                            "suggestions"
-                        ]["plan"].extend(
-                            suggestions["plan"]
-                        )
+                        # Maintain unique plan items in session
+                        existing_plan = sessions[self.consultation_id]["suggestions"]["plan"]
+                        existing_plan_names = {p["name"].lower() for p in existing_plan}
+                        
+                        for p in suggestions["plan"]:
+                            if p["name"].lower() not in existing_plan_names:
+                                existing_plan.append(p)
+                                existing_plan_names.add(p["name"].lower())
 
                         try:
                             await websocket.send_json({
                                 "type": "ai_suggestions",
                                 "id": self.consultation_id,
-                                **suggestions
+                                "diagnoses": suggestions["diagnoses"], # Send latest best matches
+                                "plan": suggestions["plan"]            # Send latest best plan
                             })
                         except RuntimeError:
                             pass
@@ -349,39 +360,35 @@ async def websocket_endpoint(
     except Exception as e:
         logger.error(f"WebSocket Error: {e}")
 
-@app.get("/v1/consultations/{consultation_id}/note")
-async def get_consultation_note(consultation_id: str):
-    # This generates the final SOAP note draft based on the session's accumulated transcripts
+from pydantic import BaseModel
+from typing import Dict, Optional, List
+
+class NoteGenerationRequest(BaseModel):
+    current_vitals: Optional[Dict[str, str]] = None
+    allergies: Optional[List[str]] = None
+
+@app.post("/v1/consultations/{consultation_id}/note")
+async def generate_consultation_note(consultation_id: str, request: NoteGenerationRequest):
+    # This generates the final SOAP note draft using Gemini
     if consultation_id not in sessions:
         return {
             "subjective": "No speech data captured.",
             "objective": "No objective data captured.",
             "assessment": "Pending.",
-            "plan": "Pending."
+            "plan": "Pending.",
+            "reconciled_vitals": request.current_vitals or {}
         }
         
     session = sessions[consultation_id]
     transcripts = session.get("transcripts", [])
-    suggestions = session.get("suggestions", {})
     
-    patient_text = " ".join([t["text"] for t in transcripts if t["speaker"] == "Patient"])
-    doctor_text = " ".join([t["text"] for t in transcripts if t["speaker"] == "Doctor"])
-    
-    subjective = patient_text if patient_text else "Patient presents for consultation."
-    objective = doctor_text if doctor_text else "Vitals reviewed. General examination pending."
-    
-    diagnoses = suggestions.get("diagnoses", [])
-    assessment = ", ".join([d["label"] for d in diagnoses]) if diagnoses else "Diagnosis pending evaluation."
-    
-    plan_items = suggestions.get("plan", [])
-    plan = ", ".join([f"{p['name']} ({p.get('dosage', p.get('priority', ''))})" for p in plan_items]) if plan_items else "Follow up as instructed."
-    
-    return {
-        "subjective": subjective,
-        "objective": objective,
-        "assessment": assessment,
-        "plan": plan
-    }
+    # Use Gemini to generate a professional SOAP note
+    soap_note = await summarizer_service.generate_soap_note(
+        transcripts=transcripts, 
+        current_vitals=request.current_vitals,
+        allergies=request.allergies
+    )
+    return soap_note
 
 
 

@@ -1,0 +1,661 @@
+Disease ID,Disease Name,Test Name
+IM001,Type 2 Diabetes Mellitus,FBS
+IM001,Type 2 Diabetes Mellitus,PPBS
+IM001,Type 2 Diabetes Mellitus,HbA1c
+IM001,Type 2 Diabetes Mellitus,Lipid profile
+IM001,Type 2 Diabetes Mellitus,Urine routine
+IM001,Type 2 Diabetes Mellitus,Serum creatinine
+IM001,Type 2 Diabetes Mellitus,Microalbuminuria
+IM001,Type 2 Diabetes Mellitus,Fundus examination
+IM002,Essential Hypertension,BP monitoring
+IM002,Essential Hypertension,ECG
+IM002,Essential Hypertension,2D Echo
+IM002,Essential Hypertension,Lipid profile
+IM002,Essential Hypertension,Serum creatinine
+IM002,Essential Hypertension,Urine routine
+IM002,Essential Hypertension,Fundus exam
+IM003,Coronary Artery Disease,ECG
+IM003,Coronary Artery Disease,2D Echo
+IM003,Coronary Artery Disease,TMT
+IM003,Coronary Artery Disease,Coronary angiography
+IM003,Coronary Artery Disease,Lipid profile
+IM003,Coronary Artery Disease,Trop-I
+IM003,Coronary Artery Disease,CBC
+IM004,Bronchial Asthma,PFT/Spirometry
+IM004,Bronchial Asthma,Chest X-ray
+IM004,Bronchial Asthma,CBC with eosinophils
+IM004,Bronchial Asthma,IgE levels
+IM004,Bronchial Asthma,Peak flow meter monitoring
+IM005,Pulmonary Tuberculosis,Sputum AFB x3 samples
+IM005,Pulmonary Tuberculosis,CBNAAT
+IM005,Pulmonary Tuberculosis,Chest X-ray
+IM005,Pulmonary Tuberculosis,Mantoux test
+IM005,Pulmonary Tuberculosis,LFT
+IM005,Pulmonary Tuberculosis,HIV test
+IM005,Pulmonary Tuberculosis,Sputum culture
+IM006,Dengue Fever,NS1 antigen
+IM006,Dengue Fever,Dengue IgM/IgG
+IM006,Dengue Fever,CBC with platelet count daily
+IM006,Dengue Fever,Hematocrit
+IM006,Dengue Fever,LFT
+IM006,Dengue Fever,USG abdomen
+IM007,Malaria (P. vivax),Peripheral smear for MP
+IM007,Malaria (P. vivax),Rapid diagnostic test
+IM007,Malaria (P. vivax),CBC
+IM007,Malaria (P. vivax),LFT
+IM007,Malaria (P. vivax),Renal function test
+IM007,Malaria (P. vivax),G6PD before primaquine
+IM008,Typhoid Fever,Widal test
+IM008,Typhoid Fever,Blood culture
+IM008,Typhoid Fever,Typhidot IgM
+IM008,Typhoid Fever,CBC
+IM008,Typhoid Fever,LFT
+IM008,Typhoid Fever,Stool culture
+IM008,Typhoid Fever,Urine culture
+IM009,Hypothyroidism,TSH
+IM009,Hypothyroidism,Free T3
+IM009,Hypothyroidism,Free T4
+IM009,Hypothyroidism,Anti-TPO antibodies
+IM009,Hypothyroidism,Lipid profile
+IM009,Hypothyroidism,CBC
+IM010,Hyperthyroidism (Graves Disease),TSH
+IM010,Hyperthyroidism (Graves Disease),Free T3
+IM010,Hyperthyroidism (Graves Disease),Free T4
+IM010,Hyperthyroidism (Graves Disease),TSH receptor antibody
+IM010,Hyperthyroidism (Graves Disease),Thyroid scan
+IM010,Hyperthyroidism (Graves Disease),USG neck
+IM010,Hyperthyroidism (Graves Disease),ECG
+IM011,Acute Gastroenteritis,Stool routine
+IM011,Acute Gastroenteritis,Stool culture
+IM011,Acute Gastroenteritis,CBC
+IM011,Acute Gastroenteritis,Serum electrolytes
+IM011,Acute Gastroenteritis,Renal function test
+IM012,Peptic Ulcer Disease,Upper GI endoscopy
+IM012,Peptic Ulcer Disease,H pylori stool antigen
+IM012,Peptic Ulcer Disease,Urea breath test
+IM012,Peptic Ulcer Disease,CBC
+IM012,Peptic Ulcer Disease,LFT
+IM013,GERD,Upper GI endoscopy
+IM013,GERD,24 hour pH monitoring
+IM013,GERD,Esophageal manometry
+IM013,GERD,H pylori test
+IM014,Iron Deficiency Anemia,CBC
+IM014,Iron Deficiency Anemia,Peripheral smear
+IM014,Iron Deficiency Anemia,Serum iron
+IM014,Iron Deficiency Anemia,TIBC
+IM014,Iron Deficiency Anemia,Ferritin
+IM014,Iron Deficiency Anemia,Transferrin saturation
+IM014,Iron Deficiency Anemia,Stool occult blood
+IM015,Vitamin D Deficiency,Serum 25-OH Vitamin D
+IM015,Vitamin D Deficiency,Serum calcium
+IM015,Vitamin D Deficiency,Serum phosphorus
+IM015,Vitamin D Deficiency,ALP
+IM015,Vitamin D Deficiency,PTH
+IM016,Migraine,Clinical diagnosis
+IM016,Migraine,MRI brain if red flags
+IM016,Migraine,CBC
+IM016,Migraine,BP monitoring
+IM016,Migraine,Eye check up
+IM017,Urinary Tract Infection,Urine routine and microscopy
+IM017,Urinary Tract Infection,Urine culture and sensitivity
+IM017,Urinary Tract Infection,CBC
+IM017,Urinary Tract Infection,USG KUB
+IM017,Urinary Tract Infection,Renal function test
+IM018,Chronic Kidney Disease,Serum creatinine
+IM018,Chronic Kidney Disease,eGFR
+IM018,Chronic Kidney Disease,Urine routine
+IM018,Chronic Kidney Disease,24 hour urine protein
+IM018,Chronic Kidney Disease,USG KUB
+IM018,Chronic Kidney Disease,CBC
+IM018,Chronic Kidney Disease,Serum electrolytes
+IM018,Chronic Kidney Disease,PTH
+IM019,Acute Bronchitis,Chest X-ray
+IM019,Acute Bronchitis,CBC
+IM019,Acute Bronchitis,Sputum examination
+IM019,Acute Bronchitis,CRP
+IM019,Acute Bronchitis,Throat swab if needed
+IM020,Community Acquired Pneumonia,Chest X-ray
+IM020,Community Acquired Pneumonia,CBC
+IM020,Community Acquired Pneumonia,CRP
+IM020,Community Acquired Pneumonia,Sputum culture
+IM020,Community Acquired Pneumonia,Blood culture
+IM020,Community Acquired Pneumonia,ABG
+IM020,Community Acquired Pneumonia,Pulse oximetry
+IM020,Community Acquired Pneumonia,Procalcitonin
+IM021,Hepatitis A,LFT
+IM021,Hepatitis A,HAV IgM
+IM021,Hepatitis A,PT/INR
+IM021,Hepatitis A,USG abdomen
+IM021,Hepatitis A,CBC
+IM021,Hepatitis A,Serum bilirubin
+IM022,Hepatitis B,HBsAg
+IM022,Hepatitis B,HBeAg
+IM022,Hepatitis B,Anti-HBc
+IM022,Hepatitis B,HBV DNA
+IM022,Hepatitis B,LFT
+IM022,Hepatitis B,USG abdomen
+IM022,Hepatitis B,Fibroscan
+IM022,Hepatitis B,Alpha fetoprotein
+IM023,Dyslipidemia,Fasting lipid profile
+IM023,Dyslipidemia,LFT
+IM023,Dyslipidemia,CPK
+IM023,Dyslipidemia,FBS
+IM023,Dyslipidemia,HbA1c
+IM023,Dyslipidemia,TSH
+IM023,Dyslipidemia,Apolipoprotein B
+IM024,Obesity,BMI calculation
+IM024,Obesity,Waist circumference
+IM024,Obesity,Lipid profile
+IM024,Obesity,FBS
+IM024,Obesity,HbA1c
+IM024,Obesity,TSH
+IM024,Obesity,LFT
+IM024,Obesity,USG abdomen
+IM025,Acute Sinusitis,Clinical diagnosis
+IM025,Acute Sinusitis,X-ray PNS
+IM025,Acute Sinusitis,CT PNS if recurrent
+IM025,Acute Sinusitis,CBC
+IM025,Acute Sinusitis,Nasal endoscopy
+IM026,Pharyngitis (Bacterial),Throat swab culture
+IM026,Pharyngitis (Bacterial),Rapid strep test
+IM026,Pharyngitis (Bacterial),CBC
+IM026,Pharyngitis (Bacterial),ASO titer if rheumatic fever suspected
+IM027,Acute Otitis Media,Otoscopy
+IM027,Acute Otitis Media,Tympanometry
+IM027,Acute Otitis Media,Audiometry
+IM027,Acute Otitis Media,CBC if recurrent
+IM028,Rheumatoid Arthritis,RA factor
+IM028,Rheumatoid Arthritis,Anti-CCP
+IM028,Rheumatoid Arthritis,ESR
+IM028,Rheumatoid Arthritis,CRP
+IM028,Rheumatoid Arthritis,CBC
+IM028,Rheumatoid Arthritis,X-ray hands
+IM028,Rheumatoid Arthritis,USG joints
+IM028,Rheumatoid Arthritis,LFT
+IM028,Rheumatoid Arthritis,RFT before MTX
+IM029,Osteoarthritis,X-ray of affected joint
+IM029,Osteoarthritis,CBC
+IM029,Osteoarthritis,RA factor to rule out
+IM029,Osteoarthritis,Vitamin D
+IM029,Osteoarthritis,MRI if needed
+IM030,Gout,Serum uric acid
+IM030,Gout,Joint fluid analysis
+IM030,Gout,CBC
+IM030,Gout,RFT
+IM030,Gout,LFT
+IM030,Gout,X-ray of joint
+IM031,Anxiety Disorder,Clinical assessment
+IM031,Anxiety Disorder,TSH
+IM031,Anxiety Disorder,CBC
+IM031,Anxiety Disorder,ECG
+IM031,Anxiety Disorder,Urine drug screen
+IM031,Anxiety Disorder,Vitamin B12
+IM031,Anxiety Disorder,Vitamin D
+IM032,Depression,PHQ-9 score
+IM032,Depression,TSH
+IM032,Depression,CBC
+IM032,Depression,Vitamin B12
+IM032,Depression,Vitamin D
+IM032,Depression,Folate levels
+IM033,Insomnia,Sleep diary
+IM033,Insomnia,Polysomnography if needed
+IM033,Insomnia,TSH
+IM033,Insomnia,CBC
+IM033,Insomnia,Iron studies if RLS suspected
+IM034,Acute Pancreatitis,Serum amylase
+IM034,Acute Pancreatitis,Serum lipase
+IM034,Acute Pancreatitis,CBC
+IM034,Acute Pancreatitis,LFT
+IM034,Acute Pancreatitis,RFT
+IM034,Acute Pancreatitis,Lipid profile
+IM034,Acute Pancreatitis,Calcium
+IM034,Acute Pancreatitis,USG abdomen
+IM034,Acute Pancreatitis,CECT abdomen
+IM035,Chronic Liver Disease,LFT
+IM035,Chronic Liver Disease,PT/INR
+IM035,Chronic Liver Disease,Serum albumin
+IM035,Chronic Liver Disease,USG abdomen
+IM035,Chronic Liver Disease,Fibroscan
+IM035,Chronic Liver Disease,Upper GI endoscopy
+IM035,Chronic Liver Disease,Ammonia
+IM035,Chronic Liver Disease,Hepatitis profile
+IM035,Chronic Liver Disease,AFP
+IM036,COPD,PFT/Spirometry
+IM036,COPD,Chest X-ray
+IM036,COPD,ABG
+IM036,COPD,CBC
+IM036,COPD,ECG
+IM036,COPD,2D Echo
+IM036,COPD,HRCT chest if needed
+IM037,Heart Failure,2D Echo
+IM037,Heart Failure,ECG
+IM037,Heart Failure,Chest X-ray
+IM037,Heart Failure,BNP/NT-proBNP
+IM037,Heart Failure,RFT
+IM037,Heart Failure,Electrolytes
+IM037,Heart Failure,LFT
+IM037,Heart Failure,TSH
+IM037,Heart Failure,CBC
+IM038,Atrial Fibrillation,ECG
+IM038,Atrial Fibrillation,Holter monitoring
+IM038,Atrial Fibrillation,2D Echo
+IM038,Atrial Fibrillation,TSH
+IM038,Atrial Fibrillation,RFT
+IM038,Atrial Fibrillation,LFT
+IM038,Atrial Fibrillation,CBC
+IM038,Atrial Fibrillation,INR if on warfarin
+IM038,Atrial Fibrillation,CHA2DS2-VASc score
+IM039,Stroke (Ischemic),CT brain
+IM039,Stroke (Ischemic),MRI brain with DWI
+IM039,Stroke (Ischemic),Carotid doppler
+IM039,Stroke (Ischemic),2D Echo
+IM039,Stroke (Ischemic),ECG
+IM039,Stroke (Ischemic),Lipid profile
+IM039,Stroke (Ischemic),FBS
+IM039,Stroke (Ischemic),HbA1c
+IM039,Stroke (Ischemic),Coagulation profile
+IM040,Epilepsy,EEG
+IM040,Epilepsy,MRI brain
+IM040,Epilepsy,CBC
+IM040,Epilepsy,LFT
+IM040,Epilepsy,RFT
+IM040,Epilepsy,Serum electrolytes
+IM040,Epilepsy,Calcium
+IM040,Epilepsy,Magnesium
+IM040,Epilepsy,Drug levels
+IM041,Parkinson Disease,Clinical diagnosis
+IM041,Parkinson Disease,MRI brain
+IM041,Parkinson Disease,DAT scan
+IM041,Parkinson Disease,CBC
+IM041,Parkinson Disease,LFT
+IM041,Parkinson Disease,RFT
+IM041,Parkinson Disease,B12 levels
+IM042,Alzheimer Disease,MMSE
+IM042,Alzheimer Disease,MoCA
+IM042,Alzheimer Disease,MRI brain
+IM042,Alzheimer Disease,CBC
+IM042,Alzheimer Disease,TSH
+IM042,Alzheimer Disease,B12
+IM042,Alzheimer Disease,Folate
+IM042,Alzheimer Disease,HIV
+IM042,Alzheimer Disease,VDRL
+IM042,Alzheimer Disease,EEG
+IM043,Cellulitis,CBC
+IM043,Cellulitis,CRP
+IM043,Cellulitis,Blood culture if febrile
+IM043,Cellulitis,Wound culture
+IM043,Cellulitis,Blood sugar
+IM043,Cellulitis,USG if abscess suspected
+IM044,Acute Appendicitis,CBC
+IM044,Acute Appendicitis,CRP
+IM044,Acute Appendicitis,USG abdomen
+IM044,Acute Appendicitis,CECT abdomen
+IM044,Acute Appendicitis,Urine routine
+IM044,Acute Appendicitis,Pregnancy test in females
+IM045,Cholelithiasis with Cholecystitis,USG abdomen
+IM045,Cholelithiasis with Cholecystitis,MRCP
+IM045,Cholelithiasis with Cholecystitis,CBC
+IM045,Cholelithiasis with Cholecystitis,LFT
+IM045,Cholelithiasis with Cholecystitis,Lipase
+IM045,Cholelithiasis with Cholecystitis,Amylase
+IM045,Cholelithiasis with Cholecystitis,CRP
+IM045,Cholelithiasis with Cholecystitis,Blood culture if febrile
+IM046,Lower Back Pain,X-ray lumbosacral spine
+IM046,Lower Back Pain,MRI if red flags
+IM046,Lower Back Pain,CBC
+IM046,Lower Back Pain,Vitamin D
+IM046,Lower Back Pain,Calcium
+IM046,Lower Back Pain,ESR if inflammatory cause suspected
+IM047,Vertigo (BPPV),Dix-Hallpike test
+IM047,Vertigo (BPPV),Audiometry
+IM047,Vertigo (BPPV),MRI brain to rule out central cause
+IM047,Vertigo (BPPV),CBC
+IM047,Vertigo (BPPV),BP measurement
+IM048,Conjunctivitis (Viral),Clinical examination
+IM048,Conjunctivitis (Viral),Conjunctival swab if severe
+IM048,Conjunctivitis (Viral),Visual acuity
+IM048,Conjunctivitis (Viral),Slit lamp examination
+IM049,Allergic Rhinitis,Allergen skin testing
+IM049,Allergic Rhinitis,Total IgE
+IM049,Allergic Rhinitis,Specific IgE
+IM049,Allergic Rhinitis,CBC with eosinophils
+IM049,Allergic Rhinitis,Nasal smear
+IM050,Skin Allergy/Urticaria,CBC
+IM050,Skin Allergy/Urticaria,ESR
+IM050,Skin Allergy/Urticaria,Total IgE
+IM050,Skin Allergy/Urticaria,Allergy panel
+IM050,Skin Allergy/Urticaria,Thyroid function
+IM050,Skin Allergy/Urticaria,ANA if chronic
+IM051,Fungal Skin Infection (Tinea),KOH mount
+IM051,Fungal Skin Infection (Tinea),Fungal culture
+IM051,Fungal Skin Infection (Tinea),Wood lamp examination
+IM051,Fungal Skin Infection (Tinea),LFT before oral antifungals
+IM052,Acne Vulgaris,Hormonal profile if PCOS suspected
+IM052,Acne Vulgaris,LFT before isotretinoin
+IM052,Acne Vulgaris,Lipid profile
+IM052,Acne Vulgaris,Pregnancy test before isotretinoin
+IM053,Hemorrhoids,Proctoscopy
+IM053,Hemorrhoids,Colonoscopy if bleeding
+IM053,Hemorrhoids,CBC
+IM053,Hemorrhoids,Stool occult blood
+IM054,Constipation,TSH
+IM054,Constipation,Calcium
+IM054,Constipation,Colonoscopy if alarm features
+IM054,Constipation,CBC
+IM054,Constipation,Electrolytes
+IM054,Constipation,Abdominal X-ray
+IM055,Irritable Bowel Syndrome,CBC
+IM055,Irritable Bowel Syndrome,ESR
+IM055,Irritable Bowel Syndrome,Stool routine
+IM055,Irritable Bowel Syndrome,Celiac serology
+IM055,Irritable Bowel Syndrome,Colonoscopy if alarm features
+IM055,Irritable Bowel Syndrome,TSH
+IM056,Hyperuricemia,Serum uric acid
+IM056,Hyperuricemia,RFT
+IM056,Hyperuricemia,24 hour urine uric acid
+IM056,Hyperuricemia,USG KUB
+IM056,Hyperuricemia,CBC
+IM056,Hyperuricemia,LFT
+IM057,Vitamin B12 Deficiency,Serum B12
+IM057,Vitamin B12 Deficiency,CBC
+IM057,Vitamin B12 Deficiency,Peripheral smear
+IM057,Vitamin B12 Deficiency,Homocysteine
+IM057,Vitamin B12 Deficiency,MMA
+IM057,Vitamin B12 Deficiency,Anti-intrinsic factor antibody
+IM058,Polycystic Ovarian Syndrome,USG pelvis
+IM058,Polycystic Ovarian Syndrome,Hormonal profile (LH
+IM058,Polycystic Ovarian Syndrome,FSH
+IM058,Polycystic Ovarian Syndrome,Testosterone)
+IM058,Polycystic Ovarian Syndrome,TSH
+IM058,Polycystic Ovarian Syndrome,Prolactin
+IM058,Polycystic Ovarian Syndrome,FBS
+IM058,Polycystic Ovarian Syndrome,HbA1c
+IM058,Polycystic Ovarian Syndrome,Lipid profile
+IM058,Polycystic Ovarian Syndrome,AMH
+IM059,Acute Cystitis,Urine routine
+IM059,Acute Cystitis,Urine culture and sensitivity
+IM059,Acute Cystitis,USG KUB if recurrent
+IM059,Acute Cystitis,Blood sugar
+IM060,Nephrotic Syndrome,24 hour urine protein
+IM060,Nephrotic Syndrome,Urine routine
+IM060,Nephrotic Syndrome,Serum albumin
+IM060,Nephrotic Syndrome,Lipid profile
+IM060,Nephrotic Syndrome,RFT
+IM060,Nephrotic Syndrome,USG KUB
+IM060,Nephrotic Syndrome,Renal biopsy if needed
+IM061,Cholera,Stool dark field microscopy
+IM061,Cholera,Stool culture
+IM061,Cholera,Serum electrolytes
+IM061,Cholera,RFT
+IM061,Cholera,ABG
+IM061,Cholera,CBC
+IM062,Leptospirosis,Leptospira IgM ELISA
+IM062,Leptospirosis,MAT
+IM062,Leptospirosis,CBC
+IM062,Leptospirosis,LFT
+IM062,Leptospirosis,RFT
+IM062,Leptospirosis,Urine routine
+IM062,Leptospirosis,CPK
+IM062,Leptospirosis,ABG
+IM062,Leptospirosis,Chest X-ray
+IM063,Scrub Typhus,Weil-Felix test
+IM063,Scrub Typhus,IgM ELISA for scrub typhus
+IM063,Scrub Typhus,CBC
+IM063,Scrub Typhus,LFT
+IM063,Scrub Typhus,RFT
+IM063,Scrub Typhus,Chest X-ray
+IM063,Scrub Typhus,ABG
+IM064,Chikungunya,Chikungunya IgM
+IM064,Chikungunya,RT-PCR
+IM064,Chikungunya,CBC
+IM064,Chikungunya,LFT
+IM064,Chikungunya,RFT
+IM064,Chikungunya,CRP
+IM064,Chikungunya,ESR
+IM064,Chikungunya,Dengue serology
+IM065,H1N1 Influenza,RT-PCR for H1N1
+IM065,H1N1 Influenza,Throat swab
+IM065,H1N1 Influenza,CBC
+IM065,H1N1 Influenza,Chest X-ray
+IM065,H1N1 Influenza,ABG if severe
+IM065,H1N1 Influenza,CRP
+IM066,COVID-19,RT-PCR
+IM066,COVID-19,Rapid antigen test
+IM066,COVID-19,CBC
+IM066,COVID-19,CRP
+IM066,COVID-19,D-dimer
+IM066,COVID-19,Ferritin
+IM066,COVID-19,LDH
+IM066,COVID-19,Chest CT
+IM066,COVID-19,ABG
+IM067,Amoebiasis,Stool routine and microscopy
+IM067,Amoebiasis,Stool antigen for E histolytica
+IM067,Amoebiasis,USG abdomen for liver abscess
+IM067,Amoebiasis,CBC
+IM067,Amoebiasis,LFT
+IM068,Giardiasis,Stool routine for cysts
+IM068,Giardiasis,Stool antigen for Giardia
+IM068,Giardiasis,ELISA
+IM068,Giardiasis,Duodenal aspirate if needed
+IM068,Giardiasis,CBC
+IM069,Kala Azar (Visceral Leishmaniasis),rK39 rapid test
+IM069,Kala Azar (Visceral Leishmaniasis),Bone marrow aspirate
+IM069,Kala Azar (Visceral Leishmaniasis),Splenic aspirate
+IM069,Kala Azar (Visceral Leishmaniasis),CBC
+IM069,Kala Azar (Visceral Leishmaniasis),LFT
+IM069,Kala Azar (Visceral Leishmaniasis),RFT
+IM069,Kala Azar (Visceral Leishmaniasis),HIV test
+IM070,Filariasis,Night blood smear for microfilariae
+IM070,Filariasis,Filaria antigen test
+IM070,Filariasis,USG scrotum
+IM070,Filariasis,CBC with eosinophils
+IM071,Acute Hepatitis E,HEV IgM
+IM071,Acute Hepatitis E,LFT
+IM071,Acute Hepatitis E,PT/INR
+IM071,Acute Hepatitis E,CBC
+IM071,Acute Hepatitis E,USG abdomen
+IM071,Acute Hepatitis E,Serum bilirubin
+IM072,Acute Cholangitis,LFT
+IM072,Acute Cholangitis,CBC
+IM072,Acute Cholangitis,Blood culture
+IM072,Acute Cholangitis,USG abdomen
+IM072,Acute Cholangitis,MRCP
+IM072,Acute Cholangitis,CECT abdomen
+IM072,Acute Cholangitis,Coagulation profile
+IM073,Diabetic Ketoacidosis,Blood glucose
+IM073,Diabetic Ketoacidosis,ABG
+IM073,Diabetic Ketoacidosis,Serum ketones
+IM073,Diabetic Ketoacidosis,Urine ketones
+IM073,Diabetic Ketoacidosis,Serum electrolytes
+IM073,Diabetic Ketoacidosis,RFT
+IM073,Diabetic Ketoacidosis,CBC
+IM073,Diabetic Ketoacidosis,ECG
+IM073,Diabetic Ketoacidosis,HbA1c
+IM074,Hypoglycemia,Blood glucose
+IM074,Hypoglycemia,Serum insulin
+IM074,Hypoglycemia,C peptide
+IM074,Hypoglycemia,HbA1c
+IM074,Hypoglycemia,RFT
+IM074,Hypoglycemia,LFT
+IM074,Hypoglycemia,Cortisol if recurrent
+IM075,Cushing Syndrome,24 hour urinary cortisol
+IM075,Cushing Syndrome,Dexamethasone suppression test
+IM075,Cushing Syndrome,ACTH levels
+IM075,Cushing Syndrome,MRI pituitary
+IM075,Cushing Syndrome,CT adrenals
+IM075,Cushing Syndrome,FBS
+IM076,Addison Disease,Serum cortisol
+IM076,Addison Disease,ACTH stimulation test
+IM076,Addison Disease,Serum electrolytes
+IM076,Addison Disease,FBS
+IM076,Addison Disease,CT adrenals
+IM076,Addison Disease,Anti-adrenal antibodies
+IM077,SLE (Systemic Lupus Erythematosus),ANA
+IM077,SLE (Systemic Lupus Erythematosus),Anti-dsDNA
+IM077,SLE (Systemic Lupus Erythematosus),Anti-Sm
+IM077,SLE (Systemic Lupus Erythematosus),Complement C3 C4
+IM077,SLE (Systemic Lupus Erythematosus),Urine routine
+IM077,SLE (Systemic Lupus Erythematosus),24 hour urine protein
+IM077,SLE (Systemic Lupus Erythematosus),CBC
+IM077,SLE (Systemic Lupus Erythematosus),Renal biopsy if needed
+IM078,Ankylosing Spondylitis,HLA-B27
+IM078,Ankylosing Spondylitis,ESR
+IM078,Ankylosing Spondylitis,CRP
+IM078,Ankylosing Spondylitis,X-ray sacroiliac joints
+IM078,Ankylosing Spondylitis,MRI sacroiliac joints
+IM078,Ankylosing Spondylitis,CBC
+IM079,Psoriasis,Skin biopsy if needed
+IM079,Psoriasis,CBC
+IM079,Psoriasis,LFT
+IM079,Psoriasis,RFT before systemic therapy
+IM079,Psoriasis,Hepatitis screening
+IM079,Psoriasis,X-ray for arthritis
+IM080,Eczema,Total IgE
+IM080,Eczema,Allergy panel
+IM080,Eczema,Skin biopsy if atypical
+IM080,Eczema,CBC with eosinophils
+IM080,Eczema,Patch testing
+IM081,Pyrexia of Unknown Origin,CBC
+IM081,Pyrexia of Unknown Origin,ESR
+IM081,Pyrexia of Unknown Origin,CRP
+IM081,Pyrexia of Unknown Origin,Blood culture x3
+IM081,Pyrexia of Unknown Origin,Urine culture
+IM081,Pyrexia of Unknown Origin,Widal
+IM081,Pyrexia of Unknown Origin,MP
+IM081,Pyrexia of Unknown Origin,HIV
+IM081,Pyrexia of Unknown Origin,Hepatitis profile
+IM081,Pyrexia of Unknown Origin,CT chest abdomen pelvis
+IM081,Pyrexia of Unknown Origin,PET scan
+IM082,Dehydration,Serum electrolytes
+IM082,Dehydration,RFT
+IM082,Dehydration,CBC
+IM082,Dehydration,Urine specific gravity
+IM082,Dehydration,ABG if severe
+IM083,Heat Stroke,Core temperature
+IM083,Heat Stroke,CBC
+IM083,Heat Stroke,RFT
+IM083,Heat Stroke,LFT
+IM083,Heat Stroke,CPK
+IM083,Heat Stroke,Coagulation profile
+IM083,Heat Stroke,ABG
+IM083,Heat Stroke,ECG
+IM083,Heat Stroke,urine myoglobin
+IM084,Snake Bite,20 minute whole blood clotting test
+IM084,Snake Bite,CBC
+IM084,Snake Bite,RFT
+IM084,Snake Bite,LFT
+IM084,Snake Bite,Coagulation profile
+IM084,Snake Bite,CPK
+IM084,Snake Bite,urine routine
+IM084,Snake Bite,ECG
+IM085,Organophosphorus Poisoning,Plasma cholinesterase
+IM085,Organophosphorus Poisoning,RBC cholinesterase
+IM085,Organophosphorus Poisoning,ABG
+IM085,Organophosphorus Poisoning,ECG
+IM085,Organophosphorus Poisoning,RFT
+IM085,Organophosphorus Poisoning,LFT
+IM085,Organophosphorus Poisoning,CBC
+IM086,Anaphylaxis,Clinical diagnosis
+IM086,Anaphylaxis,Tryptase levels
+IM086,Anaphylaxis,CBC
+IM086,Anaphylaxis,ECG
+IM086,Anaphylaxis,ABG if severe
+IM087,Sepsis,Blood culture x2
+IM087,Sepsis,CBC
+IM087,Sepsis,CRP
+IM087,Sepsis,Procalcitonin
+IM087,Sepsis,Lactate
+IM087,Sepsis,ABG
+IM087,Sepsis,RFT
+IM087,Sepsis,LFT
+IM087,Sepsis,Coagulation
+IM087,Sepsis,Source identification
+IM088,Hyponatremia,Serum sodium
+IM088,Hyponatremia,Serum osmolality
+IM088,Hyponatremia,Urine sodium
+IM088,Hyponatremia,Urine osmolality
+IM088,Hyponatremia,RFT
+IM088,Hyponatremia,TSH
+IM088,Hyponatremia,Cortisol
+IM088,Hyponatremia,Volume status assessment
+IM089,Hyperkalemia,Serum potassium repeat
+IM089,Hyperkalemia,ECG
+IM089,Hyperkalemia,RFT
+IM089,Hyperkalemia,ABG
+IM089,Hyperkalemia,Urine potassium
+IM089,Hyperkalemia,CBC
+IM090,Acute Kidney Injury,Serum creatinine
+IM090,Acute Kidney Injury,Urine routine
+IM090,Acute Kidney Injury,USG KUB
+IM090,Acute Kidney Injury,Serum electrolytes
+IM090,Acute Kidney Injury,ABG
+IM090,Acute Kidney Injury,CBC
+IM090,Acute Kidney Injury,Urine sodium
+IM090,Acute Kidney Injury,FENa
+IM091,Bell Palsy,Clinical diagnosis
+IM091,Bell Palsy,Nerve conduction study
+IM091,Bell Palsy,MRI brain if atypical
+IM091,Bell Palsy,CBC
+IM091,Bell Palsy,FBS
+IM092,Trigeminal Neuralgia,MRI brain to rule out secondary causes
+IM092,Trigeminal Neuralgia,CBC
+IM092,Trigeminal Neuralgia,LFT
+IM092,Trigeminal Neuralgia,Sodium levels for carbamazepine
+IM093,Multiple Sclerosis,MRI brain and spine
+IM093,Multiple Sclerosis,CSF oligoclonal bands
+IM093,Multiple Sclerosis,VEP
+IM093,Multiple Sclerosis,Vitamin B12
+IM093,Multiple Sclerosis,TSH
+IM093,Multiple Sclerosis,HIV
+IM093,Multiple Sclerosis,ANA
+IM094,Myasthenia Gravis,Anti-AChR antibody
+IM094,Myasthenia Gravis,Anti-MuSK antibody
+IM094,Myasthenia Gravis,Repetitive nerve stimulation
+IM094,Myasthenia Gravis,Single fiber EMG
+IM094,Myasthenia Gravis,CT thymus
+IM094,Myasthenia Gravis,TSH
+IM095,Guillain-Barre Syndrome,Nerve conduction study
+IM095,Guillain-Barre Syndrome,CSF examination (albuminocytologic dissociation)
+IM095,Guillain-Barre Syndrome,MRI spine
+IM095,Guillain-Barre Syndrome,ABG
+IM095,Guillain-Barre Syndrome,ECG monitoring
+IM096,Meningitis (Bacterial),CSF analysis
+IM096,Meningitis (Bacterial),CSF culture
+IM096,Meningitis (Bacterial),CT brain before LP
+IM096,Meningitis (Bacterial),Blood culture
+IM096,Meningitis (Bacterial),CBC
+IM096,Meningitis (Bacterial),CRP
+IM096,Meningitis (Bacterial),Procalcitonin
+IM096,Meningitis (Bacterial),MRI brain
+IM097,Cerebral Malaria,Peripheral smear for MP
+IM097,Cerebral Malaria,Rapid diagnostic test
+IM097,Cerebral Malaria,CBC
+IM097,Cerebral Malaria,RFT
+IM097,Cerebral Malaria,LFT
+IM097,Cerebral Malaria,ABG
+IM097,Cerebral Malaria,Blood glucose
+IM097,Cerebral Malaria,Coagulation profile
+IM098,Acute Coronary Syndrome,ECG
+IM098,Acute Coronary Syndrome,Troponin I/T
+IM098,Acute Coronary Syndrome,CK-MB
+IM098,Acute Coronary Syndrome,2D Echo
+IM098,Acute Coronary Syndrome,Lipid profile
+IM098,Acute Coronary Syndrome,RFT
+IM098,Acute Coronary Syndrome,CBC
+IM098,Acute Coronary Syndrome,Coronary angiography
+IM099,Pulmonary Embolism,D-dimer
+IM099,Pulmonary Embolism,CT pulmonary angiography
+IM099,Pulmonary Embolism,V/Q scan
+IM099,Pulmonary Embolism,ECG
+IM099,Pulmonary Embolism,2D Echo
+IM099,Pulmonary Embolism,ABG
+IM099,Pulmonary Embolism,Lower limb doppler
+IM099,Pulmonary Embolism,Coagulation profile
+IM100,Iron Overload (Hemochromatosis),Serum ferritin
+IM100,Iron Overload (Hemochromatosis),Transferrin saturation
+IM100,Iron Overload (Hemochromatosis),HFE gene testing
+IM100,Iron Overload (Hemochromatosis),LFT
+IM100,Iron Overload (Hemochromatosis),Liver biopsy
+IM100,Iron Overload (Hemochromatosis),MRI liver
+IM100,Iron Overload (Hemochromatosis),Echo
+IM100,Iron Overload (Hemochromatosis),FBS

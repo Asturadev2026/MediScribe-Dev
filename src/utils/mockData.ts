@@ -1,4 +1,4 @@
-import { Patient, TranscriptSegment, DiagnosisCard } from './types';
+import { Patient, TranscriptSegment, DiagnosisCard } from '../types';
 
 export const mockPatients: Patient[] = [
   {

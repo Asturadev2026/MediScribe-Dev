@@ -1,0 +1,442 @@
+Disease ID,Disease Name,Medicine,Dosage Pattern
+IM001,Type 2 Diabetes Mellitus,Metformin,500mg BD
+IM001,Type 2 Diabetes Mellitus,Glimepiride,1mg OD
+IM001,Type 2 Diabetes Mellitus,Sitagliptin,100mg OD
+IM001,Type 2 Diabetes Mellitus,Insulin,Glargine 10U HS (if uncontrolled)
+IM002,Essential Hypertension,Telmisartan,40mg OD
+IM002,Essential Hypertension,Amlodipine,5mg OD
+IM002,Essential Hypertension,Metoprolol,25mg BD
+IM002,Essential Hypertension,Hydrochlorothiazide,12.5mg OD
+IM003,Coronary Artery Disease,Aspirin,75mg OD
+IM003,Coronary Artery Disease,Atorvastatin,40mg HS
+IM003,Coronary Artery Disease,Metoprolol,25mg BD
+IM003,Coronary Artery Disease,Clopidogrel,75mg OD
+IM003,Coronary Artery Disease,Sorbitrate,5mg SOS
+IM004,Bronchial Asthma,Salbutamol,inhaler SOS
+IM004,Bronchial Asthma,Budesonide+Formoterol,inhaler BD
+IM004,Bronchial Asthma,Montelukast,10mg HS
+IM004,Bronchial Asthma,Levocetirizine,5mg OD
+IM005,Pulmonary Tuberculosis,HRZE,regimen (Isoniazid+Rifampicin+Pyrazinamide+Ethambutol) for 2 months
+IM005,Pulmonary Tuberculosis,HR,for 4 months
+IM005,Pulmonary Tuberculosis,Pyridoxine,10mg OD
+IM006,Dengue Fever,Paracetamol,650mg QID
+IM006,Dengue Fever,ORS,
+IM006,Dengue Fever,IV,fluids if needed
+IM006,Dengue Fever,Pantoprazole,40mg OD
+IM006,Dengue Fever,avoid,NSAIDs
+IM007,Malaria (P. vivax),Chloroquine,600mg stat then 300mg at 6
+IM007,Malaria (P. vivax),24,
+IM007,Malaria (P. vivax),48,hrs
+IM007,Malaria (P. vivax),Primaquine,15mg OD x 14 days
+IM007,Malaria (P. vivax),Paracetamol,650mg SOS
+IM008,Typhoid Fever,Ceftriaxone,2g IV OD x 10-14 days
+IM008,Typhoid Fever,Azithromycin,500mg OD x 7 days
+IM008,Typhoid Fever,Paracetamol,650mg QID
+IM008,Typhoid Fever,ORS,
+IM009,Hypothyroidism,Levothyroxine,50-100mcg OD on empty stomach
+IM009,Hypothyroidism,dose,adjusted as per TSH
+IM010,Hyperthyroidism (Graves Disease),Carbimazole,10-30mg OD
+IM010,Hyperthyroidism (Graves Disease),Propranolol,40mg BD
+IM010,Hyperthyroidism (Graves Disease),Methimazole,5-15mg OD
+IM011,Acute Gastroenteritis,ORS,
+IM011,Acute Gastroenteritis,Ondansetron,4mg TDS
+IM011,Acute Gastroenteritis,Metronidazole,400mg TDS
+IM011,Acute Gastroenteritis,Probiotics,BD
+IM011,Acute Gastroenteritis,Pantoprazole,40mg OD
+IM012,Peptic Ulcer Disease,Pantoprazole,40mg BD
+IM012,Peptic Ulcer Disease,Sucralfate,1g QID
+IM012,Peptic Ulcer Disease,Clarithromycin,500mg BD
+IM012,Peptic Ulcer Disease,Amoxicillin,1g BD (H pylori kit)
+IM013,GERD,Pantoprazole,40mg OD before breakfast
+IM013,GERD,Domperidone,10mg TDS
+IM013,GERD,Antacid,syrup 10ml SOS
+IM013,GERD,Rabeprazole,20mg HS
+IM014,Iron Deficiency Anemia,Ferrous,sulphate 200mg TDS
+IM014,Iron Deficiency Anemia,Folic,acid 5mg OD
+IM014,Iron Deficiency Anemia,Vitamin,C 500mg OD
+IM014,Iron Deficiency Anemia,Iron,sucrose IV if severe
+IM015,Vitamin D Deficiency,Vitamin,D3 60000 IU weekly x 8 weeks
+IM015,Vitamin D Deficiency,then,monthly maintenance
+IM015,Vitamin D Deficiency,Calcium,carbonate 500mg BD
+IM016,Migraine,Sumatriptan,50mg SOS
+IM016,Migraine,Naproxen,500mg BD
+IM016,Migraine,Flunarizine,10mg HS
+IM016,Migraine,Propranolol,40mg BD for prophylaxis
+IM017,Urinary Tract Infection,Nitrofurantoin,100mg BD x 5 days
+IM017,Urinary Tract Infection,Ciprofloxacin,500mg BD x 7 days
+IM017,Urinary Tract Infection,Phenazopyridine,100mg TDS
+IM017,Urinary Tract Infection,Paracetamol,SOS
+IM018,Chronic Kidney Disease,Telmisartan,40mg OD
+IM018,Chronic Kidney Disease,Furosemide,40mg OD
+IM018,Chronic Kidney Disease,Sodium,bicarbonate 500mg TDS
+IM018,Chronic Kidney Disease,Erythropoietin,injection
+IM018,Chronic Kidney Disease,Calcitriol,0.25mcg
+IM019,Acute Bronchitis,Azithromycin,500mg OD x 5 days
+IM019,Acute Bronchitis,Ambroxol,syrup 10ml TDS
+IM019,Acute Bronchitis,Salbutamol,nebulization
+IM019,Acute Bronchitis,Paracetamol,650mg SOS
+IM020,Community Acquired Pneumonia,Amoxicillin-Clavulanate,625mg TDS
+IM020,Community Acquired Pneumonia,Azithromycin,500mg OD
+IM020,Community Acquired Pneumonia,Ceftriaxone,2g IV OD if severe
+IM020,Community Acquired Pneumonia,Paracetamol,650mg QID
+IM021,Hepatitis A,Symptomatic,treatment
+IM021,Hepatitis A,Pantoprazole,40mg OD
+IM021,Hepatitis A,Ondansetron,4mg TDS
+IM021,Hepatitis A,Liver,tonic
+IM021,Hepatitis A,IV,fluids if vomiting
+IM022,Hepatitis B,Tenofovir,300mg OD
+IM022,Hepatitis B,Entecavir,0.5mg OD
+IM022,Hepatitis B,supportive,care for acute
+IM022,Hepatitis B,lifelong,therapy if chronic
+IM023,Dyslipidemia,Atorvastatin,20mg HS
+IM023,Dyslipidemia,Rosuvastatin,10mg HS
+IM023,Dyslipidemia,Fenofibrate,160mg OD
+IM023,Dyslipidemia,Ezetimibe,10mg OD
+IM024,Obesity,Orlistat,120mg TDS with meals
+IM024,Obesity,Metformin,500mg BD if insulin resistance
+IM024,Obesity,Liraglutide,if BMI >30
+IM025,Acute Sinusitis,Amoxicillin-Clavulanate,625mg TDS x 7 days
+IM025,Acute Sinusitis,Xylometazoline,nasal drops BD
+IM025,Acute Sinusitis,Cetirizine,10mg HS
+IM025,Acute Sinusitis,Paracetamol,SOS
+IM026,Pharyngitis (Bacterial),Penicillin,V 500mg QID x 10 days
+IM026,Pharyngitis (Bacterial),Amoxicillin,500mg TDS
+IM026,Pharyngitis (Bacterial),Paracetamol,650mg QID
+IM026,Pharyngitis (Bacterial),Lozenges,SOS
+IM027,Acute Otitis Media,Amoxicillin,500mg TDS x 7 days
+IM027,Acute Otitis Media,Paracetamol,650mg QID
+IM027,Acute Otitis Media,Ear,drops if perforation absent
+IM027,Acute Otitis Media,Cetirizine,10mg HS
+IM028,Rheumatoid Arthritis,Methotrexate,15mg weekly
+IM028,Rheumatoid Arthritis,Folic,acid 5mg weekly
+IM028,Rheumatoid Arthritis,Hydroxychloroquine,200mg BD
+IM028,Rheumatoid Arthritis,Prednisolone,10mg OD
+IM028,Rheumatoid Arthritis,NSAIDs,SOS
+IM029,Osteoarthritis,Diclofenac,50mg BD
+IM029,Osteoarthritis,Glucosamine,750mg BD
+IM029,Osteoarthritis,Paracetamol,650mg QID
+IM029,Osteoarthritis,Topical,diclofenac gel
+IM029,Osteoarthritis,Tramadol,if severe
+IM030,Gout,Colchicine,0.5mg BD
+IM030,Gout,Naproxen,500mg BD
+IM030,Gout,Allopurinol,100-300mg OD (after acute attack)
+IM030,Gout,Febuxostat,40mg OD
+IM031,Anxiety Disorder,Escitalopram,10mg OD
+IM031,Anxiety Disorder,Clonazepam,0.5mg BD (short term)
+IM031,Anxiety Disorder,Propranolol,10mg BD for somatic symptoms
+IM031,Anxiety Disorder,Sertraline,50mg OD
+IM032,Depression,Sertraline,50mg OD
+IM032,Depression,Escitalopram,10mg OD
+IM032,Depression,Mirtazapine,15mg HS
+IM032,Depression,Bupropion,150mg OD
+IM033,Insomnia,Zolpidem,5-10mg HS short term
+IM033,Insomnia,Melatonin,3mg HS
+IM033,Insomnia,Trazodone,25-50mg HS
+IM033,Insomnia,Clonazepam,0.25mg HS
+IM034,Acute Pancreatitis,IV,fluids
+IM034,Acute Pancreatitis,Tramadol,100mg IV
+IM034,Acute Pancreatitis,Pantoprazole,40mg IV BD
+IM034,Acute Pancreatitis,Ondansetron,4mg IV TDS
+IM034,Acute Pancreatitis,Ceftriaxone,if infected
+IM035,Chronic Liver Disease,Lactulose,30ml TDS
+IM035,Chronic Liver Disease,Spironolactone,100mg OD
+IM035,Chronic Liver Disease,Furosemide,40mg OD
+IM035,Chronic Liver Disease,Propranolol,20mg BD
+IM035,Chronic Liver Disease,Rifaximin,550mg BD
+IM036,COPD,Tiotropium,inhaler OD
+IM036,COPD,Formoterol+Budesonide,inhaler BD
+IM036,COPD,Theophylline,SR 200mg BD
+IM036,COPD,Acebrophylline,100mg BD
+IM037,Heart Failure,Furosemide,40mg OD
+IM037,Heart Failure,Spironolactone,25mg OD
+IM037,Heart Failure,Ramipril,5mg OD
+IM037,Heart Failure,Carvedilol,3.125mg BD
+IM037,Heart Failure,Digoxin,0.25mg OD
+IM038,Atrial Fibrillation,Metoprolol,25mg BD
+IM038,Atrial Fibrillation,Diltiazem,30mg TDS
+IM038,Atrial Fibrillation,Apixaban,5mg BD
+IM038,Atrial Fibrillation,Warfarin,2-5mg OD
+IM038,Atrial Fibrillation,Amiodarone,200mg OD
+IM039,Stroke (Ischemic),Aspirin,150mg OD
+IM039,Stroke (Ischemic),Clopidogrel,75mg OD
+IM039,Stroke (Ischemic),Atorvastatin,40mg HS
+IM039,Stroke (Ischemic),Telmisartan,40mg OD
+IM039,Stroke (Ischemic),Alteplase,if within 4.5 hours
+IM040,Epilepsy,Sodium,valproate 500mg BD
+IM040,Epilepsy,Levetiracetam,500mg BD
+IM040,Epilepsy,Phenytoin,100mg TDS
+IM040,Epilepsy,Carbamazepine,200mg BD
+IM040,Epilepsy,Lamotrigine,50mg BD
+IM041,Parkinson Disease,Levodopa-Carbidopa,100/25mg TDS
+IM041,Parkinson Disease,Ropinirole,0.25mg TDS
+IM041,Parkinson Disease,Trihexyphenidyl,2mg BD
+IM041,Parkinson Disease,Amantadine,100mg BD
+IM042,Alzheimer Disease,Donepezil,5-10mg HS
+IM042,Alzheimer Disease,Memantine,10mg BD
+IM042,Alzheimer Disease,Rivastigmine,1.5mg BD
+IM042,Alzheimer Disease,Vitamin,E supplements
+IM043,Cellulitis,Amoxicillin-Clavulanate,625mg TDS
+IM043,Cellulitis,Cloxacillin,500mg QID
+IM043,Cellulitis,Clindamycin,300mg TDS
+IM043,Cellulitis,Paracetamol,650mg SOS
+IM044,Acute Appendicitis,IV,fluids
+IM044,Acute Appendicitis,Ceftriaxone,2g IV OD
+IM044,Acute Appendicitis,Metronidazole,500mg IV TDS
+IM044,Acute Appendicitis,Tramadol,100mg IV
+IM044,Acute Appendicitis,surgical,consultation
+IM045,Cholelithiasis with Cholecystitis,Ceftriaxone,2g IV OD
+IM045,Cholelithiasis with Cholecystitis,Metronidazole,500mg IV TDS
+IM045,Cholelithiasis with Cholecystitis,Drotaverine,80mg IV
+IM045,Cholelithiasis with Cholecystitis,Pantoprazole,40mg IV
+IM045,Cholelithiasis with Cholecystitis,Ursodeoxycholic,acid
+IM046,Lower Back Pain,Diclofenac,50mg BD
+IM046,Lower Back Pain,Thiocolchicoside,4mg BD
+IM046,Lower Back Pain,Pregabalin,75mg BD if neuropathic
+IM046,Lower Back Pain,Methylcobalamin,1500mcg OD
+IM047,Vertigo (BPPV),Betahistine,16mg TDS
+IM047,Vertigo (BPPV),Cinnarizine,25mg TDS
+IM047,Vertigo (BPPV),Prochlorperazine,5mg TDS
+IM047,Vertigo (BPPV),Ondansetron,4mg if vomiting
+IM048,Conjunctivitis (Viral),Tobramycin,eye drops QID
+IM048,Conjunctivitis (Viral),Carboxymethylcellulose,drops QID
+IM048,Conjunctivitis (Viral),Cold,compress
+IM048,Conjunctivitis (Viral),Olopatadine,drops BD if allergic
+IM049,Allergic Rhinitis,Fexofenadine,120mg OD
+IM049,Allergic Rhinitis,Montelukast,10mg HS
+IM049,Allergic Rhinitis,Fluticasone,nasal spray BD
+IM049,Allergic Rhinitis,Saline,nasal wash
+IM049,Allergic Rhinitis,Levocetirizine,5mg HS
+IM050,Skin Allergy/Urticaria,Levocetirizine,5mg OD
+IM050,Skin Allergy/Urticaria,Fexofenadine,180mg OD
+IM050,Skin Allergy/Urticaria,Hydroxyzine,25mg HS
+IM050,Skin Allergy/Urticaria,Prednisolone,20mg if severe
+IM050,Skin Allergy/Urticaria,Calamine,lotion
+IM051,Fungal Skin Infection (Tinea),Terbinafine,250mg OD x 4 weeks
+IM051,Fungal Skin Infection (Tinea),Itraconazole,100mg BD
+IM051,Fungal Skin Infection (Tinea),Clotrimazole,cream BD
+IM051,Fungal Skin Infection (Tinea),Ketoconazole,shampoo
+IM051,Fungal Skin Infection (Tinea),Fluconazole,150mg weekly
+IM052,Acne Vulgaris,Adapalene,0.1% gel HS
+IM052,Acne Vulgaris,Clindamycin,gel BD
+IM052,Acne Vulgaris,Doxycycline,100mg OD x 3 months
+IM052,Acne Vulgaris,Isotretinoin,if severe
+IM052,Acne Vulgaris,Benzoyl,peroxide
+IM053,Hemorrhoids,Diosmin+Hesperidin,1g BD
+IM053,Hemorrhoids,Lignocaine,ointment
+IM053,Hemorrhoids,Sitz,bath
+IM053,Hemorrhoids,Lactulose,30ml HS
+IM053,Hemorrhoids,Stool,softeners
+IM054,Constipation,Lactulose,30ml HS
+IM054,Constipation,Isabgol,husk 1 tsp BD
+IM054,Constipation,Bisacodyl,5mg HS
+IM054,Constipation,Polyethylene,glycol
+IM054,Constipation,Glycerin,suppository
+IM055,Irritable Bowel Syndrome,Mebeverine,135mg TDS
+IM055,Irritable Bowel Syndrome,Drotaverine,80mg TDS
+IM055,Irritable Bowel Syndrome,Probiotics,BD
+IM055,Irritable Bowel Syndrome,Loperamide,for diarrhea
+IM055,Irritable Bowel Syndrome,Lactulose,for constipation
+IM056,Hyperuricemia,Allopurinol,100-300mg OD
+IM056,Hyperuricemia,Febuxostat,40-80mg OD
+IM056,Hyperuricemia,Colchicine,0.5mg OD prophylaxis
+IM056,Hyperuricemia,Probenecid,
+IM057,Vitamin B12 Deficiency,Methylcobalamin,1500mcg IM weekly x 4 weeks then monthly
+IM057,Vitamin B12 Deficiency,Cyanocobalamin,tablets 1mg OD
+IM057,Vitamin B12 Deficiency,B-complex,supplements
+IM058,Polycystic Ovarian Syndrome,Metformin,500mg BD
+IM058,Polycystic Ovarian Syndrome,Oral,contraceptives
+IM058,Polycystic Ovarian Syndrome,Spironolactone,25mg BD
+IM058,Polycystic Ovarian Syndrome,Clomiphene,if infertility
+IM058,Polycystic Ovarian Syndrome,Inositol,
+IM059,Acute Cystitis,Nitrofurantoin,100mg BD x 5 days
+IM059,Acute Cystitis,Fosfomycin,3g single dose
+IM059,Acute Cystitis,Trimethoprim-Sulfamethoxazole,
+IM059,Acute Cystitis,Phenazopyridine,200mg TDS
+IM060,Nephrotic Syndrome,Prednisolone,1mg/kg OD
+IM060,Nephrotic Syndrome,Furosemide,40mg OD
+IM060,Nephrotic Syndrome,Albumin,infusion
+IM060,Nephrotic Syndrome,Telmisartan,40mg OD
+IM060,Nephrotic Syndrome,Atorvastatin,20mg HS
+IM061,Cholera,ORS,aggressive
+IM061,Cholera,IV,Ringer lactate
+IM061,Cholera,Doxycycline,300mg single dose
+IM061,Cholera,Azithromycin,1g single dose
+IM061,Cholera,Zinc,supplements
+IM062,Leptospirosis,Doxycycline,100mg BD x 7 days
+IM062,Leptospirosis,Penicillin,G 1.5 MU IV QID
+IM062,Leptospirosis,Ceftriaxone,1g IV BD
+IM062,Leptospirosis,supportive,care
+IM063,Scrub Typhus,Doxycycline,100mg BD x 7-10 days
+IM063,Scrub Typhus,Azithromycin,500mg OD x 5 days
+IM063,Scrub Typhus,Chloramphenicol,if severe
+IM063,Scrub Typhus,supportive,care
+IM064,Chikungunya,Paracetamol,650mg QID
+IM064,Chikungunya,Hydroxychloroquine,200mg BD if chronic arthritis
+IM064,Chikungunya,IV,fluids
+IM064,Chikungunya,Naproxen,after acute phase
+IM065,H1N1 Influenza,Oseltamivir,75mg BD x 5 days
+IM065,H1N1 Influenza,Paracetamol,650mg QID
+IM065,H1N1 Influenza,Azithromycin,if bacterial superinfection
+IM065,H1N1 Influenza,supportive,care
+IM066,COVID-19,Paracetamol,650mg QID
+IM066,COVID-19,Azithromycin,500mg OD
+IM066,COVID-19,Ivermectin,12mg OD x 3 days
+IM066,COVID-19,Vitamin,C 500mg BD
+IM066,COVID-19,Zinc,50mg OD
+IM066,COVID-19,Remdesivir,if severe
+IM067,Amoebiasis,Metronidazole,800mg TDS x 10 days
+IM067,Amoebiasis,Diloxanide,furoate 500mg TDS x 10 days
+IM067,Amoebiasis,Tinidazole,2g OD x 3 days
+IM067,Amoebiasis,ORS,
+IM068,Giardiasis,Metronidazole,400mg TDS x 7 days
+IM068,Giardiasis,Tinidazole,2g single dose
+IM068,Giardiasis,Nitazoxanide,500mg BD x 3 days
+IM068,Giardiasis,Probiotics,
+IM069,Kala Azar (Visceral Leishmaniasis),Liposomal,Amphotericin B 10mg/kg single dose
+IM069,Kala Azar (Visceral Leishmaniasis),Miltefosine,50mg BD x 28 days
+IM069,Kala Azar (Visceral Leishmaniasis),Paromomycin,
+IM070,Filariasis,Diethylcarbamazine,6mg/kg OD x 12 days
+IM070,Filariasis,Ivermectin,
+IM070,Filariasis,Albendazole,400mg
+IM070,Filariasis,antibiotics,for secondary infection
+IM071,Acute Hepatitis E,Symptomatic,care
+IM071,Acute Hepatitis E,Pantoprazole,40mg OD
+IM071,Acute Hepatitis E,Ondansetron,4mg TDS
+IM071,Acute Hepatitis E,IV,fluids
+IM071,Acute Hepatitis E,supportive,care
+IM071,Acute Hepatitis E,Ribavirin,in severe cases
+IM072,Acute Cholangitis,Ceftriaxone,2g IV OD
+IM072,Acute Cholangitis,Metronidazole,500mg IV TDS
+IM072,Acute Cholangitis,Piperacillin-Tazobactam,
+IM072,Acute Cholangitis,IV,fluids
+IM072,Acute Cholangitis,ERCP,for biliary drainage
+IM073,Diabetic Ketoacidosis,IV,insulin infusion 0.1U/kg/hr
+IM073,Diabetic Ketoacidosis,IV,normal saline
+IM073,Diabetic Ketoacidosis,Potassium,replacement
+IM073,Diabetic Ketoacidosis,Sodium,bicarbonate if pH less than 7.0
+IM074,Hypoglycemia,15-20g,glucose orally
+IM074,Hypoglycemia,IV,dextrose 25% 100ml
+IM074,Hypoglycemia,Glucagon,1mg IM
+IM074,Hypoglycemia,snack,after recovery
+IM075,Cushing Syndrome,Treat,underlying cause
+IM075,Cushing Syndrome,Ketoconazole,200-400mg TDS
+IM075,Cushing Syndrome,Metyrapone,
+IM075,Cushing Syndrome,surgical,removal of tumor
+IM075,Cushing Syndrome,glucocorticoid,replacement
+IM076,Addison Disease,Hydrocortisone,20mg morning + 10mg evening
+IM076,Addison Disease,Fludrocortisone,0.1mg OD
+IM076,Addison Disease,dose,increase during stress
+IM077,SLE (Systemic Lupus Erythematosus),Hydroxychloroquine,200mg BD
+IM077,SLE (Systemic Lupus Erythematosus),Prednisolone,10-60mg OD
+IM077,SLE (Systemic Lupus Erythematosus),Mycophenolate,1g BD
+IM077,SLE (Systemic Lupus Erythematosus),Azathioprine,50mg BD
+IM077,SLE (Systemic Lupus Erythematosus),Cyclophosphamide,if severe
+IM078,Ankylosing Spondylitis,Naproxen,500mg BD
+IM078,Ankylosing Spondylitis,Sulfasalazine,1g BD
+IM078,Ankylosing Spondylitis,Methotrexate,15mg weekly
+IM078,Ankylosing Spondylitis,TNF,inhibitors (Adalimumab) if severe
+IM079,Psoriasis,Topical,clobetasol
+IM079,Psoriasis,Calcipotriol,ointment
+IM079,Psoriasis,Methotrexate,15mg weekly
+IM079,Psoriasis,Cyclosporine,
+IM079,Psoriasis,Acitretin,
+IM079,Psoriasis,Biologics,if severe
+IM080,Eczema,Topical,hydrocortisone 1%
+IM080,Eczema,Tacrolimus,ointment
+IM080,Eczema,Levocetirizine,5mg HS
+IM080,Eczema,Emollients,QID
+IM080,Eczema,Antibiotics,if infected
+IM081,Pyrexia of Unknown Origin,Empirical,based on clinical suspicion
+IM081,Pyrexia of Unknown Origin,supportive,care
+IM081,Pyrexia of Unknown Origin,Paracetamol,650mg QID
+IM081,Pyrexia of Unknown Origin,treat,specific cause once identified
+IM082,Dehydration,ORS,aggressive
+IM082,Dehydration,IV,normal saline
+IM082,Dehydration,Ringer,lactate
+IM082,Dehydration,electrolyte,correction
+IM082,Dehydration,treat,underlying cause
+IM083,Heat Stroke,Rapid,cooling
+IM083,Heat Stroke,IV,fluids
+IM083,Heat Stroke,Mannitol,if cerebral edema
+IM083,Heat Stroke,supportive,care
+IM083,Heat Stroke,no,antipyretics initially
+IM084,Snake Bite,Polyvalent,ASV 10 vials IV stat
+IM084,Snake Bite,repeat,6 hourly
+IM084,Snake Bite,Neostigmine,+ Atropine for neurotoxicity
+IM084,Snake Bite,supportive,care
+IM085,Organophosphorus Poisoning,Atropine,2-4mg IV repeated until atropinization
+IM085,Organophosphorus Poisoning,Pralidoxime,1-2g IV
+IM085,Organophosphorus Poisoning,supportive,care
+IM085,Organophosphorus Poisoning,ventilation,if needed
+IM086,Anaphylaxis,Adrenaline,0.5mg IM stat repeat
+IM086,Anaphylaxis,IV,fluids
+IM086,Anaphylaxis,Hydrocortisone,200mg IV
+IM086,Anaphylaxis,Pheniramine,22.5mg IV
+IM086,Anaphylaxis,Salbutamol,nebulization
+IM087,Sepsis,Broad,spectrum antibiotics within 1 hour
+IM087,Sepsis,IV,fluids 30ml/kg
+IM087,Sepsis,Noradrenaline,if hypotensive
+IM087,Sepsis,Hydrocortisone,if refractory
+IM088,Hyponatremia,Hypertonic,saline 3% if severe
+IM088,Hyponatremia,Fluid,restriction in SIADH
+IM088,Hyponatremia,Tolvaptan,
+IM088,Hyponatremia,treat,underlying cause
+IM088,Hyponatremia,salt,tablets
+IM089,Hyperkalemia,Calcium,gluconate 10ml IV
+IM089,Hyperkalemia,Insulin,+ Dextrose
+IM089,Hyperkalemia,Salbutamol,nebulization
+IM089,Hyperkalemia,Sodium,bicarbonate
+IM089,Hyperkalemia,Resonium,A
+IM089,Hyperkalemia,dialysis,if severe
+IM090,Acute Kidney Injury,Treat,underlying cause
+IM090,Acute Kidney Injury,IV,fluids if prerenal
+IM090,Acute Kidney Injury,Furosemide,if fluid overload
+IM090,Acute Kidney Injury,dialysis,if indicated
+IM090,Acute Kidney Injury,avoid,nephrotoxics
+IM091,Bell Palsy,Prednisolone,60mg OD x 5 days then taper
+IM091,Bell Palsy,Acyclovir,400mg 5 times daily
+IM091,Bell Palsy,Methylcobalamin,1500mcg OD
+IM091,Bell Palsy,eye,drops
+IM092,Trigeminal Neuralgia,Carbamazepine,200mg BD up to 1200mg
+IM092,Trigeminal Neuralgia,Oxcarbazepine,300mg BD
+IM092,Trigeminal Neuralgia,Gabapentin,300mg TDS
+IM092,Trigeminal Neuralgia,Baclofen,10mg TDS
+IM093,Multiple Sclerosis,Methylprednisolone,1g IV x 5 days for relapse
+IM093,Multiple Sclerosis,Interferon,beta
+IM093,Multiple Sclerosis,Glatiramer,
+IM093,Multiple Sclerosis,Fingolimod,
+IM093,Multiple Sclerosis,Natalizumab,
+IM094,Myasthenia Gravis,Pyridostigmine,60mg QID
+IM094,Myasthenia Gravis,Prednisolone,10-60mg OD
+IM094,Myasthenia Gravis,Azathioprine,50mg BD
+IM094,Myasthenia Gravis,IVIG,in crisis
+IM094,Myasthenia Gravis,Plasmapheresis,
+IM095,Guillain-Barre Syndrome,IVIG,0.4g/kg x 5 days
+IM095,Guillain-Barre Syndrome,Plasmapheresis,
+IM095,Guillain-Barre Syndrome,supportive,care
+IM095,Guillain-Barre Syndrome,ventilatory,support if needed
+IM095,Guillain-Barre Syndrome,DVT,prophylaxis
+IM096,Meningitis (Bacterial),Ceftriaxone,2g IV BD
+IM096,Meningitis (Bacterial),Vancomycin,1g IV BD
+IM096,Meningitis (Bacterial),Dexamethasone,10mg IV QID
+IM096,Meningitis (Bacterial),Acyclovir,if HSV suspected
+IM096,Meningitis (Bacterial),Mannitol,if raised ICP
+IM097,Cerebral Malaria,Artesunate,2.4mg/kg IV stat at 12hr 24hr then OD
+IM097,Cerebral Malaria,Quinine,20mg/kg loading
+IM097,Cerebral Malaria,anticonvulsants,
+IM097,Cerebral Malaria,supportive,care
+IM098,Acute Coronary Syndrome,Aspirin,325mg chewable
+IM098,Acute Coronary Syndrome,Clopidogrel,600mg loading
+IM098,Acute Coronary Syndrome,Atorvastatin,80mg
+IM098,Acute Coronary Syndrome,Heparin,
+IM098,Acute Coronary Syndrome,Morphine,
+IM098,Acute Coronary Syndrome,Sorbitrate,
+IM098,Acute Coronary Syndrome,Beta,blockers
+IM099,Pulmonary Embolism,Enoxaparin,1mg/kg BD
+IM099,Pulmonary Embolism,Warfarin,5mg OD
+IM099,Pulmonary Embolism,Apixaban,10mg BD x 7 days then 5mg BD
+IM099,Pulmonary Embolism,Thrombolysis,if massive
+IM100,Iron Overload (Hemochromatosis),Therapeutic,phlebotomy weekly
+IM100,Iron Overload (Hemochromatosis),Deferasirox,20-30mg/kg OD
+IM100,Iron Overload (Hemochromatosis),Deferoxamine,
+IM100,Iron Overload (Hemochromatosis),supportive,treatment for complications
