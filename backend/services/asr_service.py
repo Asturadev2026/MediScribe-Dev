@@ -23,7 +23,7 @@ class ASRService:
         - stable deployment
         """
 
-        self.model_name = "small"
+        self.model_name = "base"
 
         import torch
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -40,12 +40,8 @@ class ASRService:
         )
 
         self.initial_prompt = (
-            "Doctor and patient conversation in Hindi and English. "
-            "Medical words include: dard, bukhaar, fever, cough, cold, "
-            "pain, tablet, medicine, weakness, vomiting, nausea, "
-            "infection, prescription, symptoms, report, test, "
-            "doctor sahab, mujhe takleef hai, pet dard, sar dard, "
-            "blood pressure, sugar, diabetes, chest pain."
+            "नमस्ते doctor, I am feeling unwell. "
+            "Okay, please tell me your symptoms."
         )
 
         self.lock = threading.Lock()
@@ -92,15 +88,38 @@ class ASRService:
 
         cleaned = text.lower().strip()
 
+        # Whisper sometimes echoes the initial_prompt back when audio is silent/noisy.
+        # Block any output that starts with or contains known prompt fragments.
+        prompt_fragments = [
+            "discussing symptoms",
+            "mujhe fever hai",
+            "patient: mujhe",
+            "medical consultation",
+        ]
+        for fragment in prompt_fragments:
+            if cleaned.startswith(fragment) or cleaned == fragment.rstrip('.'):
+                logger.warning(f"Prompt hallucination removed: {text}")
+                return True
+
         garbage_outputs = [
             "thank you",
+            "thank you.",
             "thanks for watching",
+            "thanks for watching.",
             "subscribe",
+            "subscribe.",
             "bye bye",
+            "bye bye.",
             "music",
+            "music.",
             "noise",
+            "noise.",
             "background music",
-            "foreign"
+            "background music.",
+            "foreign",
+            "foreign.",
+            "medical consultation.",
+            "medical consultation"
         ]
 
         if cleaned in garbage_outputs:
@@ -122,7 +141,7 @@ class ASRService:
 
         return False
 
-    def transcribe(self, audio_data: np.ndarray, processor=None):
+    def transcribe(self, audio_data: np.ndarray, processor=None, language="hi"):
         """
         Main streaming transcription function
         """
@@ -144,20 +163,34 @@ class ASRService:
                     f"Transcribing audio chunk: {len(audio_data)} samples"
                 )
 
+                if language == "hi":
+                    # For Hinglish, setting language=None (auto-detect) fails on short audio chunks 
+                    # because it can't detect the language accurately in 1-2 seconds and outputs garbage.
+                    # Forcing "en" makes Whisper transcribe Hinglish perfectly using English letters.
+                    prompt_to_use = "Patient: Mujhe fever hai. Doctor: Take medicine."
+                    lang_to_use = "en"
+                else:
+                    # Use a prompt that guides Whisper toward medical vocab
+                    # but does NOT use full sentences — Whisper hallucinates
+                    # full sentences verbatim when audio is silent/noisy.
+                    prompt_to_use = "fever, cough, headache, medicine, doctor, patient"
+                    lang_to_use = language
+
                 segments, info = self.model.transcribe(
                     audio_data,
 
-                    initial_prompt=self.initial_prompt,
+                    initial_prompt=prompt_to_use,
 
-                    # Fixing language skips the slow auto-detect phase.
-                    # "hi" (Hindi) handles both Hindi and English (Hinglish) exceptionally well.
-                    language="hi",
+                    # Use dynamic language detection for Hinglish
+                    language=lang_to_use,
 
                     # Prevent loop hallucination
                     condition_on_previous_text=False,
 
-                    # Greedy decoding (temperature=0.0, no beam search) is 3x faster on CPU
-                    temperature=0.0
+                    # Greedy decoding (temperature=0.0) with beam_size=1 is fastest
+                    temperature=0.0,
+                    beam_size=1,
+                    best_of=1
                 )
 
                 text = " ".join([segment.text for segment in segments]).strip()

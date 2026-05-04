@@ -15,5 +15,5 @@ faster-whisper
 pandas
 pyannote.audio
 huggingface-hub
-google-generativeai
+openai
 python-dotenv

@@ -14,7 +14,9 @@ import {
   HelpCircle,
   Pill,
   Radio,
-  Trash2
+  Trash2,
+  Microscope,
+  Info
 } from 'lucide-react';
 import { usePatient } from '../services/api';
 import { useAudioStore } from '../store/audioStore';
@@ -32,6 +34,10 @@ export function ConsultationPage() {
   });
   const [allergies, setAllergies] = useState<string[]>([]);
   const [newAllergy, setNewAllergy] = useState('');
+  
+  const [demographics, setDemographics] = useState({
+    name: '', age: '', sex: ''
+  });
 
   useEffect(() => {
     if (patient) {
@@ -44,10 +50,15 @@ export function ConsultationPage() {
         });
       }
       setAllergies(patient.allergies || []);
+      setDemographics({
+        name: patient.name || '',
+        age: patient.age?.toString() || '',
+        sex: patient.sex || ''
+      });
     }
   }, [patient]);
   
-  const { isRecording, startRecording, stopRecording, transcripts, suggestions, volume } = useAudioStore();
+  const { isRecording, startRecording, stopRecording, transcripts, suggestions, volume, language, setLanguage, liveSoap, liveDemographics, liveVitals } = useAudioStore();
 
   useEffect(() => {
     let interval: any;
@@ -86,6 +97,77 @@ export function ConsultationPage() {
     medications: any[];
   } | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const handleAddSuggestion = (suggestion: any) => {
+    setDraft(prev => {
+      const currentDraft = prev || { subjective: '', objective: '', assessment: '', plan: '', medications: [] };
+      
+      if (suggestion.type === 'Medication') {
+        if (currentDraft.medications.some((m: any) => m.name.toLowerCase() === suggestion.name.toLowerCase())) return currentDraft;
+        
+        return {
+          ...currentDraft,
+          medications: [...currentDraft.medications, {
+            id: Date.now(),
+            name: suggestion.name,
+            strength: (suggestion.dosage || '').split(' ')[0] || '500mg',
+            freq: (suggestion.dosage || '').split(' ').slice(1).join(' ') || 'PO OD',
+          }]
+        };
+      } else {
+        const itemText = suggestion.name;
+        if (currentDraft.plan.toLowerCase().includes(itemText.toLowerCase())) return currentDraft;
+        
+        return {
+          ...currentDraft,
+          plan: currentDraft.plan 
+            ? `${currentDraft.plan}\n• ${itemText}`
+            : `• ${itemText}`
+        };
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (liveSoap) {
+      setDraft(prev => {
+        const meds = prev?.medications || [];
+        return {
+          subjective: liveSoap.subjective || prev?.subjective || '',
+          objective: liveSoap.objective || prev?.objective || '',
+          assessment: liveSoap.assessment || prev?.assessment || '',
+          plan: liveSoap.plan || prev?.plan || '',
+          medications: meds
+        };
+      });
+    }
+  }, [liveSoap]);
+
+  useEffect(() => {
+    if (liveDemographics) {
+      setDemographics(prev => {
+        const next = { ...prev };
+        if (liveDemographics.name && liveDemographics.name !== '...' && liveDemographics.name !== '') next.name = liveDemographics.name;
+        if (liveDemographics.age && liveDemographics.age !== '...' && liveDemographics.age !== '') next.age = liveDemographics.age;
+        if (liveDemographics.sex && liveDemographics.sex !== '...' && liveDemographics.sex !== '') next.sex = liveDemographics.sex;
+        return next;
+      });
+    }
+  }, [liveDemographics]);
+
+  useEffect(() => {
+    if (liveVitals) {
+      setVitals(prev => {
+        const next = { ...prev };
+        if (liveVitals.bp && liveVitals.bp !== '...' && liveVitals.bp !== '') next.bp = liveVitals.bp;
+        if (liveVitals.temp && liveVitals.temp !== '...' && liveVitals.temp !== '') next.temp = liveVitals.temp;
+        if (liveVitals.pulse && liveVitals.pulse !== '...' && liveVitals.pulse !== '') next.pulse = liveVitals.pulse;
+        if (liveVitals.spo2 && liveVitals.spo2 !== '...' && liveVitals.spo2 !== '') next.spo2 = liveVitals.spo2;
+        return next;
+      });
+    }
+  }, [liveVitals]);
 
   const handleGenerateDraft = async () => {
     setIsGenerating(true);
@@ -98,7 +180,8 @@ export function ConsultationPage() {
         },
         body: JSON.stringify({
           current_vitals: vitals,
-          allergies: allergies
+          allergies: allergies,
+          current_demographics: demographics
         })
       });
       const data = await response.json();
@@ -118,10 +201,24 @@ export function ConsultationPage() {
       });
 
       if (data.reconciled_vitals) {
-        setVitals(prev => ({
-          ...prev,
-          ...data.reconciled_vitals
-        }));
+        setVitals(prev => {
+          const next = { ...prev };
+          if (data.reconciled_vitals.bp) next.bp = data.reconciled_vitals.bp;
+          if (data.reconciled_vitals.pulse) next.pulse = data.reconciled_vitals.pulse;
+          if (data.reconciled_vitals.temp) next.temp = data.reconciled_vitals.temp;
+          if (data.reconciled_vitals.spo2) next.spo2 = data.reconciled_vitals.spo2;
+          return next;
+        });
+      }
+
+      if (data.reconciled_demographics) {
+        setDemographics(prev => {
+          const next = { ...prev };
+          if (data.reconciled_demographics.name) next.name = data.reconciled_demographics.name;
+          if (data.reconciled_demographics.age) next.age = data.reconciled_demographics.age;
+          if (data.reconciled_demographics.sex) next.sex = data.reconciled_demographics.sex;
+          return next;
+        });
       }
     } catch (err) {
       console.error("Draft generation failed:", err);
@@ -132,16 +229,73 @@ export function ConsultationPage() {
 
   const handleFinalReview = () => {
     stopRecording();
-    navigate(`/review/${id}`, { state: { vitals, allergies, draft } });
+    navigate(`/review/${id}`, { state: { vitals, allergies, draft, demographics } });
   };
+
+  const suggestionsPanel = showSuggestions ? (
+    <div className="mb-6 space-y-3 animate-in slide-in-from-top-2 duration-300 w-full max-w-sm mt-4 text-left">
+      <div className="bg-primary/5 border border-primary/10 rounded-xl p-4">
+        <h5 className="text-[9px] font-black text-primary uppercase tracking-tighter mb-3 flex items-center gap-2">
+          <Sparkles size={12} /> AI Recommended Plan
+        </h5>
+        
+        {suggestions.plan.filter((s: any) => s.type === 'Medication').length === 0 ? (
+          <p className="text-[10px] italic text-on-surface-variant">Listening for symptoms to provide medication recommendations...</p>
+        ) : (
+          <div className="space-y-2">
+            {suggestions.plan.filter((s: any) => s.type === 'Medication').map((s, idx) => (
+              <div key={idx} className="flex items-center justify-between bg-surface-container-lowest p-2 rounded-lg border border-surface-container shadow-sm group">
+                <div className="flex items-center gap-2">
+                  <Pill size={14} className="text-primary" />
+                  <div className="flex flex-col">
+                    <span className="text-xs font-bold text-on-surface">{s.name}</span>
+                    <span className="text-[9px] text-on-surface-variant">{s.type} • {s.dosage || s.priority || 'Advice'}</span>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => handleAddSuggestion(s)}
+                  className="bg-primary/10 text-primary p-1 rounded hover:bg-primary hover:text-on-primary transition-all opacity-0 group-hover:opacity-100"
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="flex gap-6 p-6 h-full bg-surface overflow-hidden">
       {/* Left Column: Patient History (20%) */}
       <section className="w-[20%] flex flex-col gap-6 overflow-y-auto pr-2">
         <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm border border-surface-container-low">
-          <h2 className="text-xl font-bold tracking-tight text-on-surface mb-1">{patient?.name}</h2>
-          <p className="text-xs text-on-surface-variant mb-6">{patient?.age}Y • {patient?.sex === 'M' ? 'Male' : 'Female'}</p>
+          <h2 className="text-xl font-bold tracking-tight text-on-surface mb-1">
+            <input 
+              type="text" 
+              value={demographics.name} 
+              onChange={e => setDemographics({...demographics, name: e.target.value})}
+              className="bg-transparent border-none focus:outline-none focus:border-b focus:border-primary w-full p-0 truncate"
+            />
+          </h2>
+          <p className="text-xs text-on-surface-variant mb-6 flex items-center gap-1">
+            <input 
+              type="text" 
+              value={demographics.age} 
+              onChange={e => setDemographics({...demographics, age: e.target.value})}
+              className="bg-transparent border-none focus:outline-none focus:border-b focus:border-primary w-8 p-0 text-center"
+            />Y • 
+            <select 
+              value={demographics.sex} 
+              onChange={e => setDemographics({...demographics, sex: e.target.value})}
+              className="bg-transparent border-none focus:outline-none text-xs p-0 cursor-pointer"
+            >
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="O">Other</option>
+            </select>
+          </p>
           
           <div className="space-y-6">
             <div>
@@ -225,14 +379,50 @@ export function ConsultationPage() {
             >
               {isRecording ? <StopCircle size={20} fill="currentColor" /> : <Circle size={20} fill="currentColor" />}
             </button>
-            <div className="flex items-center gap-2 ml-2">
-              <div className={cn("w-2 h-2 rounded-full bg-error", isRecording && "animate-pulse")} />
-              <span className="text-xs text-on-surface-variant font-bold uppercase tracking-tight">
-                {isRecording ? "Live" : "Standby"}
-              </span>
+            <div className="flex items-center gap-3 ml-2">
+              <div className="flex items-center gap-2">
+                <div className={cn("w-2 h-2 rounded-full bg-error", isRecording && "animate-pulse")} />
+                <span className="text-xs text-on-surface-variant font-bold uppercase tracking-tight">
+                  {isRecording ? "Live" : "Standby"}
+                </span>
+              </div>
+              
+              {isRecording && (
+                <div className="flex gap-[2px] items-end h-4 ml-2 w-8">
+                  {[1, 2, 3, 4].map((bar) => {
+                    const height = Math.max(4, (volume / 100) * 16 * (bar === 2 || bar === 3 ? 1 : 0.6));
+                    return (
+                      <div 
+                        key={bar} 
+                        className="w-1.5 bg-error rounded-full transition-all duration-100 ease-out"
+                        style={{ 
+                          height: `${height}px`,
+                          opacity: volume > 5 ? 1 : 0.3
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
-          <div className="font-mono text-sm font-bold text-primary">{formatTime(timer)}</div>
+          
+          <div className="flex items-center gap-4">
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              disabled={isRecording}
+              className="text-xs font-bold text-on-surface-variant bg-surface border border-surface-container-low rounded-md px-2 py-1 focus:outline-none focus:border-primary disabled:opacity-50"
+            >
+              <option value="hi">Hindi / Hinglish</option>
+              <option value="en">English</option>
+              <option value="mr">Marathi</option>
+              <option value="gu">Gujarati</option>
+              <option value="bn">Bengali</option>
+              <option value="ta">Tamil</option>
+            </select>
+            <div className="font-mono text-sm font-bold text-primary">{formatTime(timer)}</div>
+          </div>
         </div>
 
         <div className="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container-low flex-grow flex flex-col overflow-hidden relative">
@@ -286,13 +476,23 @@ export function ConsultationPage() {
               <div className="flex flex-col items-center justify-center h-full text-center p-8 border-2 border-dashed border-surface-container rounded-2xl">
                 <FileText className="text-surface-container-highest mb-4" size={48} />
                 <p className="text-sm text-on-surface-variant mb-6">Conduct the consultation. Your clinical note will be generated here.</p>
-                <button 
-                  onClick={handleGenerateDraft}
-                  disabled={transcripts.length === 0}
-                  className="bg-primary text-on-primary px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 disabled:opacity-50 transition-all"
-                >
-                  Generate Draft
-                </button>
+                <div className="flex flex-col gap-3 w-full max-w-[240px]">
+                  <button 
+                    onClick={handleGenerateDraft}
+                    disabled={transcripts.length === 0}
+                    className="bg-primary text-on-primary px-6 py-3 rounded-full text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  >
+                    <Sparkles size={16} /> Generate Full Draft
+                  </button>
+                  
+                  <button 
+                    onClick={() => setShowSuggestions(!showSuggestions)}
+                    className="bg-surface-container-high text-primary px-6 py-3 rounded-full text-sm font-bold border border-primary/20 hover:bg-primary/5 transition-all flex items-center justify-center gap-2"
+                  >
+                    <Pill size={16} /> {showSuggestions ? "Hide Suggestions" : "Suggest Medication"}
+                  </button>
+                </div>
+                {suggestionsPanel}
               </div>
             ) : isGenerating ? (
               <div className="flex flex-col items-center justify-center h-full">
@@ -329,7 +529,18 @@ export function ConsultationPage() {
                 </div>
 
                 <div className="flex flex-col">
-                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Treatment Plan</h4>
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="text-[10px] font-bold text-on-surface-variant uppercase">Treatment Plan</h4>
+                    <button 
+                      onClick={() => setShowSuggestions(!showSuggestions)}
+                      className="text-[10px] font-bold text-primary flex items-center gap-1 hover:underline"
+                    >
+                      <Sparkles size={10} /> {showSuggestions ? "Hide Suggestions" : "Suggest Medication"}
+                    </button>
+                  </div>
+                  
+                  {suggestionsPanel}
+
                   <div className="space-y-2 mb-4">
                     {draft.medications.map((m: any) => (
                       <div key={m.id} className="bg-surface p-3 rounded-lg border border-surface-container-low flex items-center justify-between shadow-sm">
@@ -338,7 +549,7 @@ export function ConsultationPage() {
                             className="font-bold text-sm text-on-surface bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/3"
                             value={m.name}
                             onChange={(e) => {
-                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, name: e.target.value} : med);
+                              const newMeds = draft.medications.map((med: any) => med.id === m.id ? {...med, name: e.target.value} : med);
                               setDraft({...draft, medications: newMeds});
                             }}
                             placeholder="Drug name"
@@ -347,7 +558,7 @@ export function ConsultationPage() {
                             className="text-[10px] text-on-surface-variant bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/4"
                             value={m.strength}
                             onChange={(e) => {
-                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, strength: e.target.value} : med);
+                              const newMeds = draft.medications.map((med: any) => med.id === m.id ? {...med, strength: e.target.value} : med);
                               setDraft({...draft, medications: newMeds});
                             }}
                             placeholder="Strength"
@@ -356,7 +567,7 @@ export function ConsultationPage() {
                             className="text-[10px] text-on-surface-variant bg-transparent border-none focus:outline-none focus:border-b focus:border-primary px-1 w-1/4"
                             value={m.freq}
                             onChange={(e) => {
-                              const newMeds = draft.medications.map(med => med.id === m.id ? {...med, freq: e.target.value} : med);
+                              const newMeds = draft.medications.map((med: any) => med.id === m.id ? {...med, freq: e.target.value} : med);
                               setDraft({...draft, medications: newMeds});
                             }}
                             placeholder="Frequency"
@@ -364,7 +575,7 @@ export function ConsultationPage() {
                         </div>
                         <button 
                           onClick={() => {
-                            const newMeds = draft.medications.filter(med => med.id !== m.id);
+                            const newMeds = draft.medications.filter((med: any) => med.id !== m.id);
                             setDraft({...draft, medications: newMeds});
                           }}
                         >
@@ -383,12 +594,7 @@ export function ConsultationPage() {
                     <Plus size={12} /> Add Medication
                   </button>
 
-                  <h4 className="text-[10px] font-bold text-on-surface-variant uppercase mb-2">Advice & Instructions</h4>
-                  <textarea 
-                    value={draft.plan}
-                    onChange={(e) => setDraft({...draft, plan: e.target.value})}
-                    className="text-sm text-on-surface-variant leading-relaxed bg-surface p-3 rounded-lg border border-surface-container-low focus:ring-1 focus:ring-primary focus:outline-none w-full min-h-[80px] resize-y shadow-sm"
-                  />
+
                 </div>
               </div>
             )}

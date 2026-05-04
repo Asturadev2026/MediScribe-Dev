@@ -22,8 +22,13 @@ interface AudioState {
     diagnoses: any[];
     plan: any[];
   };
+  liveSoap: any;
+  liveDemographics: any;
+  liveVitals: any;
   volume: number;
   socket: WebSocket | null;
+  language: string;
+  setLanguage: (lang: string) => void;
   startRecording: (consultationId: string) => Promise<void>;
   stopRecording: () => void;
 }
@@ -36,8 +41,13 @@ export const useAudioStore = create<AudioState>((set, get) => ({
     diagnoses: [],
     plan: []
   },
+  liveSoap: null,
+  liveDemographics: null,
+  liveVitals: null,
   volume: 0,
   socket: null as WebSocket | null,
+  language: 'hi',
+  setLanguage: (lang: string) => set({ language: lang }),
 
   startRecording: async (consultationId: string) => {
     try {
@@ -56,7 +66,7 @@ export const useAudioStore = create<AudioState>((set, get) => ({
       const connect = () => {
         const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
         const wsUrl = apiUrl.replace(/^http/, 'ws');
-        socket = new WebSocket(`${wsUrl}/v1/consultations/${consultationId}/audio`);
+        socket = new WebSocket(`${wsUrl}/v1/consultations/${consultationId}/audio?language=${get().language}`);
         
         socket.onopen = () => {
           console.log('WebSocket connection established');
@@ -98,6 +108,26 @@ export const useAudioStore = create<AudioState>((set, get) => ({
                   diagnoses: data.diagnoses || [],
                   plan: data.plan || []
                 }
+              });
+            } else if (data.type === 'transcript_correction') {
+              set((state) => {
+                const updatedTranscripts = [...state.transcripts];
+                if (data.corrections && Array.isArray(data.corrections)) {
+                  data.corrections.forEach((correction: any) => {
+                    const idx = updatedTranscripts.findIndex(
+                      t => t.text === correction.text || (t.text && correction.text && (t.text.includes(correction.text) || correction.text.includes(t.text)))
+                    );
+                    if (idx !== -1) {
+                      updatedTranscripts[idx] = { ...updatedTranscripts[idx], speaker: correction.role };
+                    }
+                  });
+                }
+                return {
+                  transcripts: updatedTranscripts,
+                  liveSoap: data.soap || state.liveSoap,
+                  liveDemographics: data.reconciled_demographics || state.liveDemographics,
+                  liveVitals: data.reconciled_vitals || state.liveVitals
+                };
               });
             }
           } catch (err) {
@@ -167,9 +197,17 @@ export const useAudioStore = create<AudioState>((set, get) => ({
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
     }
-    if (socket) {
-      socket.close();
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      // Send a flush command so backend finishes last transcript
+      socket.send(JSON.stringify({ type: 'flush' }));
+      // Give it 1.5 seconds to finish sending the final transcript back
+      setTimeout(() => {
+        socket.close();
+        set({ socket: null });
+      }, 1500);
+    } else {
+      set({ socket: null });
     }
-    set({ isRecording: false, stream: null, socket: null });
+    set({ isRecording: false, stream: null });
   },
 }));

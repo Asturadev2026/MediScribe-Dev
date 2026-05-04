@@ -35,14 +35,15 @@ class VADService:
             _
         ) = utils
 
-        # Tuned for real hospital environment
-        self.THRESHOLD = 0.55
+        # Tuned for "Dangerously Real-Time" performance
+        self.THRESHOLD = 0.45
         self.MIN_AUDIO_ENERGY = 0.003
         self.MIN_CHUNK_SIZE = 256
 
         self.iterator = self.VADIterator(
             self.model,
-            threshold=self.THRESHOLD
+            threshold=self.THRESHOLD,
+            min_silence_duration_ms=20
         )
 
         logger.info(

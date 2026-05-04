@@ -168,11 +168,12 @@ class DiarizationService:
                 detected_speaker = semantic_role
             elif best_score > MATCH_THRESHOLD:
                 detected_speaker = best_match
-                # Update profile with moving average
-                self.speaker_profiles[detected_speaker] = (
-                    (1 - self.alpha) * self.speaker_profiles[detected_speaker] + 
-                    self.alpha * current_embedding
-                )
+                # Update profile with moving average, but lock if we are highly confident to prevent drift
+                if best_score < 0.92:
+                    self.speaker_profiles[detected_speaker] = (
+                        (1 - self.alpha) * self.speaker_profiles[detected_speaker] + 
+                        self.alpha * current_embedding
+                    )
             elif len(self.speaker_profiles) < self.max_speakers:
                 detected_speaker = semantic_role or ("Patient" if "Doctor" in self.speaker_profiles else "Doctor")
                 self.speaker_profiles[detected_speaker] = current_embedding

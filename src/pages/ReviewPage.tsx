@@ -61,6 +61,7 @@ export function ReviewPage() {
   const location = useLocation();
   const editedVitals = location.state?.vitals;
   const editedAllergies = location.state?.allergies;
+  const editedDemographics = location.state?.demographics;
   const currentAllergies = editedAllergies || patient?.allergies || [];
 
   const draftState = location.state?.draft;
@@ -79,7 +80,11 @@ export function ReviewPage() {
       fetch(`${host}/v1/consultations/${id}/note`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ current_vitals: editedVitals, allergies: editedAllergies })
+        body: JSON.stringify({ 
+          current_vitals: editedVitals, 
+          allergies: editedAllergies,
+          current_demographics: editedDemographics
+        })
       })
         .then(res => res.json())
         .then(data => {
@@ -154,8 +159,8 @@ export function ReviewPage() {
           {/* Patient Details */}
           <div className="bg-surface p-4 rounded-lg flex justify-between items-center mb-6">
             <div>
-              <p className="text-sm font-bold text-on-surface">{patient?.name}</p>
-              <p className="text-xs text-on-surface-variant">Age: {patient?.age}y | Sex: {patient?.gender || 'M'} | MRN: #{id}88492</p>
+              <p className="text-sm font-bold text-on-surface">{note?.reconciled_demographics?.name || editedDemographics?.name || patient?.name}</p>
+              <p className="text-xs text-on-surface-variant">Age: {note?.reconciled_demographics?.age || editedDemographics?.age || patient?.age}y | Sex: {note?.reconciled_demographics?.sex || editedDemographics?.sex || patient?.sex || 'M'} | MRN: #{id}88492</p>
             </div>
             <div className="text-right">
               <p className="text-sm font-bold text-on-surface">Date: {new Date().toLocaleDateString()}</p>
@@ -167,10 +172,10 @@ export function ReviewPage() {
           <div className="mb-6">
             <h4 className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Vitals Recorded</h4>
             <div className="flex gap-4">
-              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>BP:</b> {editedVitals?.bp || patient?.lastVitals?.bp || '--'}</span>
-              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>HR:</b> {editedVitals?.pulse || patient?.lastVitals?.pulse || '--'}</span>
-              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>Temp:</b> {editedVitals?.temp || patient?.lastVitals?.temp || '--'}</span>
-              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>SpO2:</b> {editedVitals?.spo2 || patient?.lastVitals?.spo2 || '--'}</span>
+              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>BP:</b> {note?.reconciled_vitals?.bp || editedVitals?.bp || patient?.lastVitals?.bp || '--'}</span>
+              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>HR:</b> {note?.reconciled_vitals?.pulse || editedVitals?.pulse || patient?.lastVitals?.pulse || '--'}</span>
+              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>Temp:</b> {note?.reconciled_vitals?.temp || editedVitals?.temp || patient?.lastVitals?.temp || '--'}</span>
+              <span className="text-xs bg-surface-container px-2 py-1 rounded"><b>SpO2:</b> {note?.reconciled_vitals?.spo2 || editedVitals?.spo2 || patient?.lastVitals?.spo2 || '--'}</span>
             </div>
           </div>
 
@@ -212,17 +217,7 @@ export function ReviewPage() {
             </button>
           </div>
 
-          {/* Advice */}
-          <div className="mb-12">
-            <h4 className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-2">Advice & Instructions</h4>
-            <textarea
-              className="w-full bg-transparent border-0 text-sm text-on-surface resize-none focus:ring-0 p-0"
-              value={note?.plan || ""}
-              onChange={(e) => setNote({...note, plan: e.target.value})}
-              rows={4}
-              placeholder="Add patient instructions..."
-            />
-          </div>
+
 
           {/* Signature Block */}
           <div className="flex justify-end pt-8 mt-4 border-t border-surface-variant/30">
